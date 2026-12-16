@@ -50,7 +50,7 @@ main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .stage-head b{color:var(--text)}
 #scroller{flex:1;overflow-x:auto;overflow-y:hidden;padding:0 22px;scroll-behavior:smooth}
 #scroller::-webkit-scrollbar{height:10px} #scroller::-webkit-scrollbar-thumb{background:#273046;border-radius:10px}
-#strip{position:relative;display:flex;gap:22px;padding:56px 40px 24px;width:max-content;min-height:100%;align-items:flex-start}
+#strip{position:relative;display:flex;gap:22px;padding:50px 40px 14px;width:max-content;min-height:100%;align-items:flex-start}
 .rope{position:absolute;left:0;right:0;top:30px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,#2c3449 0 10px,#232a3b 10px 14px)}
 .rope-fill{position:absolute;left:0;top:30px;height:4px;border-radius:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 14px var(--accent2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
 
@@ -82,6 +82,7 @@ main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .card.next .badge{display:inline-block;background:var(--next);color:#04210f}
 .card.done .badge{display:inline-block;background:#2a3246;color:var(--muted)}
 .card-top .spacer{flex:1}
+.card-top{gap:5px}.card-top .iconbtn{width:24px;height:24px}.card-top .iconbtn svg{width:14px;height:14px}
 .iconbtn{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:var(--muted);transition:.15s}
 .iconbtn:hover{background:#262e42;color:var(--text)}
 .iconbtn.on{color:var(--accent2);background:rgba(34,211,238,.12)}
@@ -99,6 +100,37 @@ main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .addcard:hover{border-color:var(--accent);color:var(--text);background:rgba(124,92,255,.06)}
 .addcard .plus{font-size:40px;line-height:1;color:var(--accent);margin-bottom:6px}
 
+/* ---------- Sottofondi ---------- */
+#bgSec{border-top:1px solid var(--line);background:rgba(13,16,23,.7);padding:10px 22px 12px;position:relative}
+#bgSec.dropzone{background:rgba(34,211,238,.08);box-shadow:inset 0 0 0 2px var(--accent2)}
+.bg-head{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-size:13px;color:var(--muted)}
+.bg-head b{color:var(--text);font-size:14px;letter-spacing:.02em}
+.bg-head .tag{font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(34,211,238,.1);color:var(--accent2);font-weight:700}
+#bgPads{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px;min-height:84px}
+#bgPads::-webkit-scrollbar{height:8px} #bgPads::-webkit-scrollbar-thumb{background:#273046;border-radius:8px}
+.pad{flex:none;width:400px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 10px;position:relative;overflow:hidden;--hue:190;transition:border-color .2s, box-shadow .2s}
+.pad .pfill{position:absolute;left:0;bottom:0;height:3px;width:0;background:hsl(var(--hue) 85% 62%)}
+.pad.on{border-color:var(--accent2);box-shadow:0 0 0 1px var(--accent2),0 10px 30px -14px var(--accent2)}
+.pad.fading{border-color:#3f7f8c}
+.padgo{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;background:hsl(var(--hue) 45% 22%);border:1px solid hsl(var(--hue) 50% 35%);color:hsl(var(--hue) 90% 75%);transition:.12s;position:relative}
+.padgo:hover{filter:brightness(1.2)} .padgo:active{transform:scale(.95)}
+.padgo svg{width:24px;height:24px}
+.padgo .pk{position:absolute;top:3px;left:4px;font-size:10px;font-weight:900;opacity:.85}
+.pad.on .padgo{background:var(--accent2);color:#03222a;border-color:transparent}
+.pinfo{min-width:0}
+.pname{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;outline:none;border-radius:5px}
+.pname[contenteditable=true]{background:var(--bg2);box-shadow:0 0 0 2px var(--accent);text-overflow:clip}
+.ptime{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:2px}
+.pad.on .ptime{color:var(--accent2);font-weight:700}
+.pbtns{display:flex;gap:2px;margin-top:2px;margin-left:-6px}
+.pknobs{display:flex;gap:0}
+.pknobs .knob svg{width:34px;height:34px}
+.pknobs .knob .kv{font-size:10px;min-height:12px}
+.pknobs .knob .kl{font-size:8.5px;letter-spacing:.04em}
+.pad-add{flex:none;width:170px;border:2px dashed #303a52;border-radius:14px;display:grid;place-items:center;color:var(--muted);font-size:13px;cursor:pointer;text-align:center;transition:.2s}
+.pad-add:hover{border-color:var(--accent2);color:var(--text)}
+.bg-empty{color:var(--dim);font-size:13px;align-self:center}
+
 /* knob */
 .knob{display:flex;flex-direction:column;align-items:center;gap:2px;user-select:none;touch-action:none}
 .knob svg{width:46px;height:46px;cursor:ns-resize}
@@ -107,13 +139,13 @@ main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .knob.active .kv{color:var(--accent2)}
 
 /* empty */
-#empty{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#empty{position:absolute;inset:0 0 150px 0;display:grid;place-items:center;pointer-events:none}
 #empty .box{pointer-events:auto;text-align:center;padding:48px 56px;border:2px dashed #334060;border-radius:28px;background:rgba(21,26,36,.6);max-width:560px}
 #empty h2{margin:10px 0 6px;font-size:26px}
 #empty p{color:var(--muted);margin:0 0 20px;line-height:1.5}
 #empty .big{font-size:54px}
 
-#dropOverlay{position:fixed;inset:0;background:rgba(124,92,255,.15);border:4px dashed var(--accent);display:none;place-items:center;font-size:28px;font-weight:800;z-index:50;backdrop-filter:blur(3px)}
+#dropOverlay{position:fixed;inset:0;pointer-events:none;background:rgba(124,92,255,.15);border:4px dashed var(--accent);display:none;place-items:center;font-size:28px;font-weight:800;z-index:50;backdrop-filter:blur(3px)}
 body.dragover #dropOverlay{display:grid}
 
 /* ---------- Transport ---------- */
@@ -201,6 +233,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(1
       <span><span class="kbd">Spazio</span> GO</span>
       <span><span class="kbd">←</span> <span class="kbd">→</span> sposta la prossima</span>
       <span><span class="kbd">1</span>…<span class="kbd">9</span> <span class="kbd">0</span> <span class="kbd">Q</span>… avvia subito la traccia</span>
+      <span><span class="kbd">⇧</span>+<span class="kbd">1</span>… sottofondi</span>
       <span><span class="kbd">P</span> pausa</span>
       <span><span class="kbd">F</span> sfuma tutto</span>
       <span><span class="kbd">Esc</span> stop</span>
@@ -208,6 +241,17 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(1
     </div>
   </div>
   <div id="scroller"><div id="strip"><div class="rope"></div><div class="rope-fill" id="ropeFill"></div></div></div>
+  <section id="bgSec">
+    <div class="bg-head">
+      <b>🎵 Sottofondi &amp; effetti</b>
+      <span class="tag">non fanno avanzare la scaletta</span>
+      <span>Partono e si fermano col loro pulsante (o <span class="kbd">⇧ Shift</span> + numero) e non interrompono la traccia in onda.</span>
+      <div class="spacer" style="flex:1"></div>
+      <button class="btn small" id="bgAddBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Aggiungi sottofondo</button>
+    </div>
+    <div id="bgPads"></div>
+  </section>
+  <input type="file" id="bgFileInput" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.opus,.webm" multiple hidden>
   <div id="empty">
     <div class="box">
       <div class="big">🎭</div>
@@ -247,7 +291,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(1
   </button>
 </footer>
 
-<div id="dropOverlay">Rilascia per aggiungere alla scaletta</div>
+<div id="dropOverlay"><div style="text-align:center">Rilascia per aggiungere alla scaletta<br><small style="font-size:16px;font-weight:600;opacity:.8">…oppure rilascia sulla fascia «Sottofondi» in basso</small></div></div>
 <div id="toast"></div>
 
 <script>
@@ -281,11 +325,13 @@ window.addEventListener('keydown', unlockAudio, true);
 const state = {
   title: 'La mia recita',
   tracks: [],
+  bgs: [],            // sottofondi: fuori dalla scaletta
   playheadId: null,   // la prossima traccia che parte con GO
   onAirId: null,      // l'ultima traccia avviata
   settings: { goMode: 'fade', fade: 2, deviceId: '' },
 };
-const byId = id => state.tracks.find(t => t.id === id);
+const allTracks = () => state.tracks.concat(state.bgs);
+const byId = id => state.tracks.find(t => t.id === id) || state.bgs.find(t => t.id === id);
 const idxOf = id => state.tracks.findIndex(t => t.id === id);
 
 function makeTrack(data, blob){
@@ -331,8 +377,9 @@ function isActive(t){ return t.status === 'live' || t.status === 'paused' || t.s
 async function playTrack(t){
   if (ctx.state !== 'running') { try { await ctx.resume(); } catch(e){} }
   // gestione delle tracce già in onda
+  const isBg = t.kind === 'bg';
   const mode = state.settings.goMode;
-  for (const o of state.tracks) {
+  if (!isBg) for (const o of state.tracks) {
     if (o === t || !isActive(o)) continue;
     if (mode === 'fade') fadeOut(o, state.settings.fade);
     else if (mode === 'stop') stopTrack(o);
@@ -342,7 +389,7 @@ async function playTrack(t){
   g.cancelScheduledValues(now); g.setValueAtTime(1, now);
   try { t.el.currentTime = 0; } catch(e){}
   t.status = 'live';
-  state.onAirId = t.id;
+  if (!isBg) state.onAirId = t.id;
   const p = t.el.play();
   if (p && p.catch) p.catch(err => { console.warn(err); toast('Riproduzione bloccata: ' + err.message); });
   refreshStates();
@@ -392,8 +439,8 @@ function go(){
   state.playheadId = state.tracks[i+1] ? state.tracks[i+1].id : null;
   refreshStates(); centerOn(t.id);
 }
-function stopAll(){ state.tracks.forEach(t => { if (isActive(t)) stopTrack(t); }); }
-function fadeAll(){ state.tracks.forEach(t => fadeOut(t, Math.max(0.5, state.settings.fade || 2))); }
+function stopAll(){ allTracks().forEach(t => { if (isActive(t)) stopTrack(t); }); }
+function fadeAll(){ allTracks().forEach(t => fadeOut(t, Math.max(0.5, state.settings.fade || 2))); }
 
 /* ---------------- Output device ---------------- */
 async function refreshDevices(){
@@ -477,10 +524,12 @@ const putBlob = (id, blob) => idb('blobs', 'readwrite', s => s.put(blob, id)).ca
 const delBlob = id => idb('blobs', 'readwrite', s => s.delete(id)).catch(()=>{});
 let saveTimer = null;
 function scheduleSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); }
+const meta = t => ({ id:t.id, name:t.name, eq:t.eq, vol:t.vol, loop:t.loop, peaks:t.peaks, duration:t.duration, hue:t.hue });
 function save(){
   const show = {
     title: state.title, settings: state.settings, playheadId: state.playheadId,
-    tracks: state.tracks.map(t => ({ id:t.id, name:t.name, eq:t.eq, vol:t.vol, loop:t.loop, peaks:t.peaks, duration:t.duration, hue:t.hue })),
+    tracks: state.tracks.map(meta),
+    bgs: state.bgs.map(meta),
   };
   idb('kv', 'readwrite', s => s.put(show, 'show')).catch(e => console.warn(e));
 }
@@ -493,39 +542,45 @@ async function load(){
   const blobs = await Promise.all(show.tracks.map(m => idb('blobs', 'readonly', s => s.get(m.id)).catch(()=>null)));
   show.tracks.forEach((m, i) => { if (blobs[i]) state.tracks.push(makeTrack(m, blobs[i])); });
   state.playheadId = byId(show.playheadId) ? show.playheadId : (state.tracks[0]?.id || null);
-  state.tracks.forEach(t => { if (!t.peaks) queuePeaks(t); });
+  const bgm = show.bgs || [];
+  const bblobs = await Promise.all(bgm.map(m => idb('blobs', 'readonly', s => s.get(m.id)).catch(()=>null)));
+  bgm.forEach((m, i) => { if (bblobs[i]) { const t = makeTrack(m, bblobs[i]); t.kind = 'bg'; state.bgs.push(t); } });
+  allTracks().forEach(t => { if (!t.peaks) queuePeaks(t); });
 }
 
 /* ---------------- Adding files ---------------- */
 const AUDIO_RE = /\.(mp3|wav|m4a|aac|ogg|oga|flac|opus|webm|aif|aiff|wma)$/i;
-function addFiles(files){
+function addFiles(files, target = 'cue'){
   const list = [...files].filter(f => (f.type && f.type.startsWith('audio/')) || AUDIO_RE.test(f.name));
   if (!list.length) { toast('Nessun file audio riconosciuto'); return; }
   list.sort((a,b) => a.name.localeCompare(b.name, 'it', { numeric: true }));
   const hueBase = Math.floor(Math.random()*360);
   list.forEach((f, i) => {
     const name = f.name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ').replace(/^\d{1,3}\s*(?:[-.)]\s*|\s+)/, '').trim() || f.name;
-    const t = makeTrack({ name, hue: (hueBase + (state.tracks.length + i) * 47) % 360 }, f);
-    state.tracks.push(t);
+    const t = makeTrack({ name, hue: (hueBase + (state.tracks.length + state.bgs.length + i) * 47) % 360 }, f);
+    if (target === 'bg') { t.kind = 'bg'; state.bgs.push(t); } else state.tracks.push(t);
     putBlob(t.id, f);
     queuePeaks(t);
   });
   if (!state.playheadId) state.playheadId = state.tracks.find(t => t.status !== 'done')?.id || null;
   render(); scheduleSave();
-  toast(list.length === 1 ? 'Traccia aggiunta' : list.length + ' tracce aggiunte');
+  const what = target === 'bg' ? ' ai sottofondi' : '';
+  toast((list.length === 1 ? 'Traccia aggiunta' : list.length + ' tracce aggiunte') + what);
 }
 $('#addBtn').onclick = $('#emptyAdd').onclick = () => $('#fileInput').click();
 $('#fileInput').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+$('#bgAddBtn').onclick = () => $('#bgFileInput').click();
+$('#bgFileInput').addEventListener('change', e => { addFiles(e.target.files, 'bg'); e.target.value = ''; });
 
 let dragDepth = 0;
 const hasFiles = e => [...(e.dataTransfer?.types || [])].includes('Files');
 window.addEventListener('dragenter', e => { if (hasFiles(e)) { dragDepth++; document.body.classList.add('dragover'); } });
 window.addEventListener('dragleave', e => { if (hasFiles(e) && --dragDepth <= 0) { dragDepth = 0; document.body.classList.remove('dragover'); } });
-window.addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
+window.addEventListener('dragover', e => { if (hasFiles(e)) { e.preventDefault(); $('#bgSec').classList.toggle('dropzone', !!e.target.closest?.('#bgSec')); } });
 window.addEventListener('drop', e => {
   if (!hasFiles(e)) return;
-  e.preventDefault(); dragDepth = 0; document.body.classList.remove('dragover');
-  addFiles(e.dataTransfer.files);
+  e.preventDefault(); dragDepth = 0; document.body.classList.remove('dragover'); $('#bgSec').classList.remove('dropzone');
+  addFiles(e.dataTransfer.files, e.target.closest?.('#bgSec') ? 'bg' : 'cue');
 });
 
 /* ---------------- Waveform peaks (in background, never blocks playback) ---------------- */
@@ -655,6 +710,7 @@ function render(){
   $('#empty').style.display = state.tracks.length ? 'none' : '';
   $('#strip').style.visibility = state.tracks.length ? '' : 'hidden';
   state.tracks.forEach(drawCardWave);
+  renderBg();
   updateTotals(); refreshStates();
 }
 
@@ -667,6 +723,7 @@ function buildCard(t, i){
       <span class="num" draggable="true" title="Trascina per spostare la traccia">⋮⋮</span>
       <span class="hk" title="Premi questo tasto per far partire la traccia"></span>
       <span class="badge"></span><span class="spacer"></span>
+      <button class="iconbtn tobg" title="Sposta nei sottofondi (non farà avanzare la scaletta)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
       <button class="iconbtn loopb ${t.loop ? 'on' : ''}" title="Ripeti in loop (musica di sottofondo)">${ICON.loop}</button>
       <button class="iconbtn delb" title="Rimuovi dalla scaletta">${ICON.del}</button>
     </div>
@@ -700,6 +757,7 @@ function buildCard(t, i){
     toast(t.loop ? 'Loop attivo: «' + t.name + '» ripartirà da capo' : 'Loop disattivato');
   });
   c.querySelector('.delb').addEventListener('click', e => { e.stopPropagation(); removeTrack(t); });
+  c.querySelector('.tobg').addEventListener('click', e => { e.stopPropagation(); moveKind(t); });
 
   const title = c.querySelector('.title');
   title.addEventListener('dblclick', e => {
@@ -734,13 +792,101 @@ function buildCard(t, i){
   return c;
 }
 
+function moveKind(t){
+  if (t.kind === 'bg') {
+    state.bgs.splice(state.bgs.indexOf(t), 1); t.kind = 'cue'; t.status = isActive(t) ? t.status : 'idle';
+    state.tracks.push(t); if (!state.playheadId) state.playheadId = t.id;
+    toast('«' + t.name + '» spostata in scaletta');
+  } else {
+    const i = idxOf(t.id);
+    if (state.playheadId === t.id) state.playheadId = state.tracks[i+1]?.id || null;
+    if (state.onAirId === t.id) state.onAirId = null;
+    state.tracks.splice(i, 1); t.kind = 'bg'; if (!isActive(t)) t.status = 'idle';
+    state.bgs.push(t);
+    toast('«' + t.name + '» spostata nei sottofondi');
+  }
+  render(); scheduleSave();
+}
+
+/* ---------------- Sottofondi (pad) ---------------- */
+const pads = new Map();
+const bgKeyLabel = i => i < 10 ? '⇧' + ((i + 1) % 10) : '';
+function renderBg(){
+  const box = $('#bgPads'); box.innerHTML = ''; pads.clear();
+  state.bgs.forEach((t, i) => { const p = buildPad(t, i); box.appendChild(p); pads.set(t.id, p); });
+  if (!state.bgs.length) {
+    const e = document.createElement('div'); e.className = 'bg-empty';
+    e.textContent = 'Nessun sottofondo. Trascina qui musiche d\'atmosfera o effetti (pioggia, campanello, applausi…).';
+    box.appendChild(e);
+  }
+  const add = document.createElement('div'); add.className = 'pad-add';
+  add.innerHTML = '<div><b style="font-size:22px;color:var(--accent2)">+</b><br>Sottofondo</div>';
+  add.onclick = () => $('#bgFileInput').click();
+  box.appendChild(add);
+  refreshBg();
+}
+function buildPad(t, i){
+  const p = document.createElement('div'); p.className = 'pad'; p.style.setProperty('--hue', t.hue);
+  p.innerHTML = `
+    <button class="padgo" title="Avvia / ferma"><span class="pk">${bgKeyLabel(i)}</span><span class="pic"></span></button>
+    <div class="pinfo">
+      <div class="pname" title="Doppio clic per rinominare"></div>
+      <div class="ptime"></div>
+      <div class="pbtns">
+        <button class="iconbtn loopb ${t.loop ? 'on' : ''}" title="Ripeti in loop">${ICON.loop}</button>
+        <button class="iconbtn tocue" title="Sposta nella scaletta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        <button class="iconbtn delb" title="Rimuovi">${ICON.del}</button>
+      </div>
+    </div>
+    <div class="pknobs"></div>
+    <div class="pfill"></div>`;
+  const name = p.querySelector('.pname'); name.textContent = t.name;
+  const mk = (label, key, color) => makeKnob({ label, min: -12, max: 12, value: t.eq[key], color, onChange: v => { t.eq[key] = v; applyEq(t); scheduleSave(); } });
+  p.querySelector('.pknobs').append(
+    mk('Bassi', 'low', '#f97362'), mk('Medi', 'mid', '#fbbf24'), mk('Alti', 'high', '#38bdf8'),
+    makeKnob({ label: 'Vol', min: -30, max: 6, value: t.vol, color: '#a78bfa', onChange: v => { t.vol = v; applyEq(t); scheduleSave(); } }));
+  p.querySelector('.padgo').addEventListener('click', () => toggleBg(t));
+  p.querySelector('.loopb').addEventListener('click', e => { t.loop = !t.loop; t.el.loop = t.loop; e.currentTarget.classList.toggle('on', t.loop); refreshBg(); scheduleSave(); });
+  p.querySelector('.tocue').addEventListener('click', () => moveKind(t));
+  p.querySelector('.delb').addEventListener('click', () => removeTrack(t));
+  name.addEventListener('dblclick', () => { name.contentEditable = 'true'; name.focus(); document.getSelection().selectAllChildren(name); });
+  name.addEventListener('blur', () => { name.contentEditable = 'false'; const n = name.textContent.trim(); if (n) t.name = n; name.textContent = t.name; scheduleSave(); });
+  name.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); name.blur(); } if (e.key === 'Escape') { name.textContent = t.name; name.blur(); } e.stopPropagation(); });
+  return p;
+}
+function toggleBg(t){
+  if (t.status === 'live') fadeOut(t, 1.2);        // fermata morbida
+  else playTrack(t);                               // non tocca la scaletta né la traccia in onda
+}
+function updatePad(t){
+  const p = pads.get(t.id); if (!p) return;
+  const act = isActive(t);
+  p.querySelector('.ptime').textContent = act
+    ? (t.status === 'fading' ? 'sfuma… ' : '▶ ') + fmt(t.el.currentTime) + ' / ' + fmt(t.duration) + (t.loop ? ' · loop' : '')
+    : fmt(t.duration) + (t.loop ? ' · loop' : '');
+  p.querySelector('.pfill').style.width = (act && t.duration ? t.el.currentTime / t.duration * 100 : 0) + '%';
+}
+function refreshBg(){
+  for (const t of state.bgs) {
+    const p = pads.get(t.id); if (!p) continue;
+    p.classList.toggle('on', t.status === 'live');
+    p.classList.toggle('fading', t.status === 'fading');
+    const ic = p.querySelector('.pic'), on = t.status === 'live';
+    if (ic._on !== on) { ic._on = on; ic.innerHTML = on ? ICON.stop : ICON.play; }
+    updatePad(t);
+  }
+}
+
 function removeTrack(t){
   if (isActive(t) && !confirm('«' + t.name + '» è in onda. Rimuoverla comunque?')) return;
   stopTrack(t);
+  if (t.kind === 'bg') state.bgs.splice(state.bgs.indexOf(t), 1);
+  else {
   const i = idxOf(t.id);
   if (state.playheadId === t.id) state.playheadId = state.tracks[i+1]?.id || state.tracks[i-1]?.id || null;
   if (state.onAirId === t.id) state.onAirId = null;
   state.tracks.splice(i, 1);
+  }
   try { t.srcNode.disconnect(); t.fade.disconnect(); } catch(e){}
   t.el.removeAttribute('src'); t.el.load(); URL.revokeObjectURL(t.url);
   delBlob(t.id);
@@ -791,6 +937,7 @@ function refreshStates(){
   $('#pauseLbl').textContent = oa && oa.status === 'paused' ? 'Riprendi' : 'Pausa';
   updateRope();
   updateTransport();
+  refreshBg();
 }
 
 function updateRope(){
@@ -839,6 +986,7 @@ const meterBuf = new Float32Array(analyser.fftSize);
 let meterVal = 0;
 function frame(){
   for (const t of state.tracks) if (isActive(t)) { updateCardMeta(t); drawCardWave(t); }
+  for (const t of state.bgs) if (isActive(t)) updatePad(t);
   if (state.onAirId) updateTransport();
   analyser.getFloatTimeDomainData(meterBuf);
   let pk = 0; for (let i = 0; i < meterBuf.length; i++) { const v = Math.abs(meterBuf[i]); if (v > pk) pk = v; }
@@ -860,10 +1008,10 @@ $('#menuReset').addEventListener('click', () => {
   refreshStates(); scheduleSave(); $('#scroller').scrollTo({ left: 0, behavior: 'smooth' });
 });
 $('#menuClear').addEventListener('click', () => {
-  if (!state.tracks.length || !confirm('Svuotare tutta la scaletta?')) return;
+  if (!allTracks().length || !confirm('Svuotare tutta la scaletta e i sottofondi?')) return;
   stopAll();
-  state.tracks.forEach(t => { try { t.srcNode.disconnect(); } catch(e){} URL.revokeObjectURL(t.url); delBlob(t.id); });
-  state.tracks = []; state.playheadId = null; state.onAirId = null;
+  allTracks().forEach(t => { try { t.srcNode.disconnect(); } catch(e){} URL.revokeObjectURL(t.url); delBlob(t.id); });
+  state.tracks = []; state.bgs = []; state.playheadId = null; state.onAirId = null;
   render(); scheduleSave();
 });
 $('#showTitle').addEventListener('input', e => { state.title = e.target.value; document.title = 'Regia — ' + state.title; scheduleSave(); });
@@ -875,6 +1023,12 @@ document.addEventListener('keydown', e => {
   const tag = (e.target.tagName || '').toLowerCase();
   if (tag === 'input' || tag === 'select' || tag === 'textarea' || e.target.isContentEditable) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.shiftKey && /^(Digit|Numpad)\d$/.test(e.code)) {
+    e.preventDefault();
+    const d = +e.code.slice(-1), t = state.bgs[d === 0 ? 9 : d - 1];
+    if (t && !e.repeat) toggleBg(t);
+    return;
+  }
   if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) go(); }
   else if (e.key === 'Escape') { e.preventDefault(); stopAll(); }
   else if (e.code === 'KeyF') { fadeAll(); }
@@ -896,7 +1050,7 @@ document.addEventListener('keydown', e => {
 // i pulsanti non devono "rubare" lo spazio dopo un clic
 document.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.blur(); });
 window.addEventListener('resize', () => { state.tracks.forEach(drawCardWave); updateRope(); updateTransport(); });
-window.addEventListener('beforeunload', e => { save(); if (state.tracks.some(isActive)) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { save(); if (allTracks().some(isActive)) { e.preventDefault(); e.returnValue = ''; } });
 
 let toastTimer;
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2200); }

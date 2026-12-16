@@ -14,12 +14,14 @@ Un solo file (`index.html`), nessuna installazione: aprilo con **Google Chrome**
 | Spazio / Invio | GO (traccia successiva) |
 | 1…9, 0, Q, W, E… | Avvia subito la traccia corrispondente |
 | ← → | Sposta la "prossima" |
+| Shift + 1…9, 0 | Avvia / ferma il sottofondo corrispondente |
 | P | Pausa / riprendi |
 | F | Sfuma tutto |
 | Esc | Stop immediato |
 
 - **Al GO**: scegli se la traccia in onda viene sfumata (con i secondi indicati), fermata o lasciata suonare.
 - **Uscita audio**: scegli la periferica in alto. Se i nomi non compaiono, clicca "mostra nomi" e consenti l'accesso (serve solo al browser per mostrarli).
-- **Loop** (↻) per le musiche di sottofondo.
+- **Sottofondi & effetti** (fascia in basso): tracce che **non fanno avanzare la scaletta** e non interrompono la traccia in onda. Partono e si fermano (con una breve sfumatura) col loro pulsante o con Shift + numero. Hanno anche loro EQ e volume. Per aggiungerle usa «Aggiungi sottofondo» o trascina i file sulla fascia; con le frecce ↓ / ↑ sposti una traccia dalla scaletta ai sottofondi e viceversa.
+- **Loop** (↻) per le musiche d'atmosfera.
 - Clic sulla forma d'onda in basso per spostarti nella traccia in onda; negli ultimi 10 secondi il riquadro lampeggia.
 - La scaletta (file audio compresi) viene salvata nel browser e ritrovata alla riapertura.
