@@ -2,7 +2,10 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Regia — Console audio per la recita</title>
 <style>
 :root{
@@ -74,6 +77,7 @@ main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .card-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .num{display:grid;place-items:center;width:22px;height:28px;font-size:14px;letter-spacing:-2px;padding:0;border-radius:8px;background:var(--bg2);border:1px solid var(--line);cursor:grab;color:var(--muted);user-select:none}
 .num:active{cursor:grabbing}
+.num{touch-action:none}
 .hk{min-width:28px;height:28px;padding:0 6px;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:15px;background:#0f131c;border:1px solid #3a4459;border-bottom-width:3px;color:hsl(var(--hue) 85% 70%)}
 .card.live .hk{background:var(--live);color:#fff;border-color:#a01d36}
 .badge{white-space:nowrap;font-size:10px;font-weight:800;letter-spacing:.12em;padding:4px 8px;border-radius:999px;display:none}
@@ -154,7 +158,7 @@ main{padding-bottom:40px}
 .novox.on{background:#c084fc;color:#1e0730;border-color:#c084fc;box-shadow:0 0 14px -2px #c084fc}
 .stchip{font-size:10px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:rgba(124,92,255,.15);color:#c4b5fd}
 .krow{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.krow[hidden]{display:none}
+.krow[hidden],#deviceCtrl[hidden]{display:none}
 .pad .kpanel{margin:0;padding:0;border:none}
 .pad .ktabs{margin-bottom:0;min-height:16px;gap:2px}
 .pad .ktab,.pad .novox,.pad .stchip{font-size:8.5px;padding:2px 6px}
@@ -246,7 +250,135 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(1
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 .help{font-size:12px;color:var(--dim);display:flex;gap:14px;flex-wrap:wrap}
-@media (max-width:1100px){footer{grid-template-columns:1fr auto}.side{display:none}#oaRem{font-size:34px}}
+
+/* =================== TABLET / SMARTPHONE (il PC resta invariato) =================== */
+#menuBtn,#addQuick{display:none}
+.tbtn .sm{display:none}
+@media (max-width:700px), (max-height:520px) and (pointer:coarse){.tbtn .lg{display:none}.tbtn .sm{display:inline}}
+.hctrls{display:contents}
+#menuBtn .prog{font-size:11px;color:var(--accent2)}
+body{height:100dvh}
+
+@media (max-width:1100px){
+  header{padding:10px 14px;gap:10px}
+  #menuBtn,#addQuick{display:inline-flex}
+  #addQuick{padding:9px 11px}
+  .hctrls{display:none}
+  header.menu-open .hctrls{display:flex;flex-wrap:wrap;gap:8px;width:100%;padding:4px 0 2px}
+  header.menu-open #menuBtn{background:#262e42;border-color:#3a4560}
+  .stage-head{padding:10px 14px 0}
+  #scroller{padding:0 14px}
+  footer{grid-template-columns:minmax(0,1fr) auto 230px;gap:14px;padding:12px 14px 14px}
+  .tbtn{min-width:0;padding:9px 12px}
+  #go{width:auto}
+  #oaRem{font-size:34px}
+  .bg-handle{padding:0 14px} #bgBody{padding:4px 14px 12px}
+}
+
+/* dispositivi touch: niente suggerimenti da tastiera, comandi più comodi */
+@media (hover:none) and (pointer:coarse){
+  .help,.kbd,.bg-handle > span:last-child{display:none}
+  body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+  button,.card,.pad,.addcard,.bg-handle{touch-action:manipulation}
+  .card,.pad,.bg-handle,.num{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .num{touch-action:none;width:30px}
+  .iconbtn{width:32px;height:32px}
+  .card-top .iconbtn{width:28px;height:28px}
+  .card:hover{transform:none}
+  .card.live{transform:translateY(-4px)}
+  .card.drag-touch{opacity:.5;outline:2px dashed var(--accent2)}
+}
+
+/* smartphone verticale */
+@media (max-width:700px){
+  header{padding:8px 10px;gap:8px;padding-top:max(8px, env(safe-area-inset-top))}
+  .brandTxt{display:none}
+  .logo{width:32px;height:32px}
+  #showTitle{min-width:0;flex:1;font-size:15px;padding:6px 8px}
+  header > .spacer{display:none}
+  header.menu-open .hctrls .ctrl{flex:1 1 100%;justify-content:flex-start}
+  header.menu-open .hctrls .ctrl select{max-width:none;flex:1}
+  header.menu-open .hctrls .btn{flex:1 1 auto;justify-content:center}
+  .stage-head{display:none}
+  #scroller{padding:0;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  #strip{padding:36px 9vw 8px;gap:14px}
+  .rope,.rope-fill{top:18px}
+  .card::before{top:-22px;height:22px} .card .knot{top:-28px}
+  .card .knob svg{width:42px;height:42px}
+  .card .knob .kl{font-size:9px}
+  .card{width:82vw;max-width:340px;scroll-snap-align:center;padding:12px 12px 10px}
+  .card .title{font-size:17px;min-height:42px;max-height:42px}
+  .card .meta{margin:4px 0 6px}
+  .card .wave{height:34px}
+  .addcard{width:60vw;height:180px;scroll-snap-align:center}
+  .kpanel{margin-top:8px;padding-top:6px}
+  footer{grid-template-columns:1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+  .onair{grid-template-columns:minmax(0,1fr) auto;padding:8px 12px;gap:0 12px;border-radius:14px}
+  #oaTitle{font-size:17px}
+  #oaRem{font-size:30px}
+  #oaEl{font-size:11px;margin-top:2px}
+  #oaWave{height:20px;margin-top:4px;border-radius:6px}
+  .onair .lbl{font-size:10px}
+  .side{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .side .meter{display:none}
+  .tbtn{justify-content:center;font-size:13px;padding:8px 6px;gap:6px;border-radius:12px}
+  .tbtn svg{width:16px;height:16px}
+  #go{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:16px;align-items:center;padding:10px 18px;border-radius:18px}
+  #go .g1{grid-row:1/3;font-size:36px;width:auto}
+  #go .g2{margin-top:0;font-size:10px}
+  #go .g3{font-size:16px}
+  .bg-handle{gap:8px;font-size:12px}
+  .bg-handle b{font-size:13px}
+  .bglive{max-width:46vw}
+  .bghold{display:none}
+  .bg-head{flex-wrap:wrap;gap:8px}
+  .bg-head > span:not(.tag){display:none}
+  #bgPads{scroll-snap-type:x mandatory}
+  .pad{width:86vw;grid-template-columns:auto minmax(0,1fr);scroll-snap-align:center}
+  .pad .kpanel{grid-column:1/-1}
+  .pad .krow .knob svg{width:40px;height:40px}
+  .pad-add{width:40vw;min-height:84px}
+  #empty .box{padding:28px 20px;margin:0 14px}
+  #empty h2{font-size:22px}
+  .modal{max-height:92dvh;border-radius:18px}
+  .modal header{padding:16px 16px 4px}
+  .modal h3{font-size:17px}
+  .modal .intro{padding:0 16px 10px;font-size:12px}
+  .engine{margin:0 16px 10px}
+  .slist{padding:0 8px}
+  .srow{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+  .srow .sd{display:none}
+  .srow .ss{min-width:0;flex-direction:column;align-items:flex-end;gap:2px}
+  .srow .sk{display:block;margin:0}
+  .modal footer{padding:12px 16px 16px;flex-wrap:wrap}
+  #toast{bottom:auto;top:70px;max-width:90vw;text-align:center}
+}
+
+/* smartphone orizzontale: comandi di regia in colonna a destra */
+@media (max-height:520px) and (orientation:landscape) and (pointer:coarse){
+  body{grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto minmax(0,1fr)}
+  header .logo{width:28px;height:28px} #showTitle{font-size:15px;padding:4px 8px} header .btn{padding:6px 10px}
+  header{grid-column:1/-1;padding:4px 12px;padding-left:max(12px, env(safe-area-inset-left))}
+  .brandTxt{display:none}
+  main{grid-column:1;grid-row:2}
+  footer{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:8px;border-top:none;border-left:1px solid var(--line);padding:8px;padding-right:max(8px, env(safe-area-inset-right));overflow:auto}
+  .stage-head{display:none}
+  #strip{zoom:.66;padding-top:44px}
+  .bg-handle{height:34px} #bgSec{transform:translateY(calc(100% - 34px))} #bgSec.open{transform:none} main{padding-bottom:34px}
+  .tbtn{white-space:nowrap}
+  .onair{padding:8px 10px}
+  #oaTitle{font-size:15px} #oaRem{font-size:24px} #oaWave{height:26px}
+  .side{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .side .meter{grid-column:1/-1}
+  .tbtn{min-width:0;justify-content:center;padding:8px 4px;font-size:12px;gap:4px}
+  .tbtn svg{width:15px;height:15px}
+  #go{width:100%;flex:1;min-height:90px;padding:10px 14px}
+  #go .g1{font-size:34px}
+  #go .g2{margin-top:6px}
+  .pad{width:340px}
+  #toast{bottom:auto;top:56px}
+}
+
 </style>
 </head>
 <body>
@@ -254,11 +386,14 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(1
 <header>
   <div class="brand">
     <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></div>
-    REGIA
+    <span class="brandTxt">REGIA</span>
   </div>
   <input id="showTitle" value="La mia recita" spellcheck="false" title="Nome dello spettacolo">
   <div class="spacer"></div>
+  <button class="btn primary" id="addQuick" title="Aggiungi tracce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="btn" id="menuBtn" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="prog"></span></button>
 
+  <div class="hctrls" id="hctrls">
   <label class="ctrl" title="Cosa succede alla traccia in onda quando premi GO">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18c6 0 6-12 12-12h6"/><path d="M3 6c3 0 4.5 3 6 6"/></svg>
     Al GO:
@@ -270,7 +405,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(1
     <input id="fadeSec" type="number" min="0" max="15" step="0.5" value="2" title="Secondi di sfumatura"> s
   </label>
 
-  <div class="ctrl" title="Periferica di uscita audio">
+  <div class="ctrl" id="deviceCtrl" title="Periferica di uscita audio">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
     <select id="device"><option value="">Uscita predefinita</option></select>
     <button id="unlockDevices" class="linkbtn" hidden>mostra nomi</button>
@@ -280,6 +415,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(1
   <button class="btn" id="stemsBtn" title="Separazione stems: togli la voce o altri strumenti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/></svg>Stems <span class="prog"></span></button>
   <button class="btn" id="menuReset" title="Riporta la scaletta all'inizio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Dall'inizio</button>
   <button class="btn" id="menuClear" title="Svuota la scaletta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
+  </div>
   <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.opus,.webm" multiple hidden>
 </header>
 
@@ -345,7 +481,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(1
 
   <div class="side">
     <button class="tbtn" id="pauseBtn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span id="pauseLbl">Pausa</span><span class="kbd">P</span></button>
-    <button class="tbtn" id="fadeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6c8 0 10 12 18 12"/></svg>Sfuma tutto<span class="kbd">F</span></button>
+    <button class="tbtn" id="fadeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6c8 0 10 12 18 12"/></svg><span class="lg">Sfuma tutto</span><span class="sm">Sfuma</span><span class="kbd">F</span></button>
     <button class="tbtn stop" id="stopBtn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stop<span class="kbd">Esc</span></button>
     <div class="meter knob-strip" id="masterBox">
       <div class="bar"><i id="meterL"></i></div>
@@ -547,7 +683,16 @@ master.connect(analyser);
 analyser.connect(ctx.destination);
 let fallbackOut = null; // per browser senza AudioContext.setSinkId
 
-function unlockAudio(){ if (ctx.state !== 'running') ctx.resume().catch(()=>{}); }
+function unlockAudio(){ if (ctx.state !== 'running') ctx.resume().catch(()=>{}); keepAwake(); }
+// iPhone/iPad: suona anche con l'interruttore silenzioso attivo
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
+// tieni acceso lo schermo durante lo spettacolo (telefoni e tablet)
+let wakeLock = null;
+function keepAwake(){
+  if (wakeLock || !('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+  navigator.wakeLock.request('screen').then(l => { wakeLock = l; l.addEventListener('release', () => { wakeLock = null; }); }).catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { keepAwake(); if (ctx.state !== 'running' && allTracks().some(isActive)) ctx.resume().catch(()=>{}); } });
 window.addEventListener('pointerdown', unlockAudio, true);
 window.addEventListener('keydown', unlockAudio, true);
 
@@ -792,6 +937,8 @@ function fadeAll(){ allTracks().forEach(t => fadeOut(t, Math.max(0.5, state.sett
 /* ---------------- Output device ---------------- */
 async function refreshDevices(){
   const sel = $('#device');
+  // su iPhone/iPad e alcuni browser non si può scegliere l'uscita: nascondi il comando
+  if (typeof ctx.setSinkId !== 'function' && !('setSinkId' in HTMLMediaElement.prototype)) { $('#deviceCtrl').hidden = true; return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
     sel.innerHTML = '<option value="">Uscita predefinita</option>'; sel.disabled = true;
     sel.title = 'Il browser non permette di scegliere l\'uscita (usa Chrome o Edge)';
@@ -917,6 +1064,10 @@ function addFiles(files, target = 'cue'){
 $('#addBtn').onclick = $('#emptyAdd').onclick = () => $('#fileInput').click();
 $('#fileInput').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
 $('#bgAddBtn').onclick = () => $('#bgFileInput').click();
+$('#menuBtn').onclick = () => $('header').classList.toggle('menu-open');
+$('#addQuick').onclick = () => $('#fileInput').click();
+// chiudi il menu dopo aver scelto un'azione
+$('#hctrls').addEventListener('click', e => { if (e.target.closest('button.btn') && window.innerWidth <= 1100) $('header').classList.remove('menu-open'); });
 $('#bgHandle').onclick = () => setBgOpen(!$('#bgSec').classList.contains('open'));
 $('#bgFileInput').addEventListener('change', e => { addFiles(e.target.files, 'bg'); e.target.value = ''; });
 
@@ -1149,6 +1300,36 @@ function buildCard(t, i){
   const num = c.querySelector('.num');
   num.addEventListener('dragstart', e => { e.dataTransfer.setData('text/x-regia', t.id); e.dataTransfer.effectAllowed = 'move'; c.classList.add('dragging'); });
   num.addEventListener('dragend', () => { c.classList.remove('dragging'); document.querySelectorAll('.drop-before,.drop-after').forEach(n => n.classList.remove('drop-before','drop-after')); });
+  // riordino con il dito (touch / penna): trascina la maniglia ⋮⋮
+  num.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse') return;
+    e.preventDefault(); e.stopPropagation();
+    num.setPointerCapture(e.pointerId);
+    c.classList.add('drag-touch');
+    const sc = $('#scroller'); let target = null, after = false, raf = 0, lastX = e.clientX;
+    sc.style.scrollSnapType = 'none';
+    const clear = () => document.querySelectorAll('.drop-before,.drop-after').forEach(n => n.classList.remove('drop-before','drop-after'));
+    const edge = () => { const r = sc.getBoundingClientRect(); const d = lastX < r.left + 50 ? -12 : lastX > r.right - 50 ? 12 : 0;
+      if (d) { sc.style.scrollBehavior = 'auto'; sc.scrollLeft += d; sc.style.scrollBehavior = ''; } raf = requestAnimationFrame(edge); };
+    raf = requestAnimationFrame(edge);
+    const move = ev => {
+      lastX = ev.clientX; clear(); target = null;
+      const under = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.card');
+      if (!under || under === c) return;
+      const r = under.getBoundingClientRect(); after = ev.clientX > r.left + r.width/2;
+      under.classList.add(after ? 'drop-after' : 'drop-before'); target = under;
+    };
+    const up = () => {
+      cancelAnimationFrame(raf); num.removeEventListener('pointermove', move); num.removeEventListener('pointerup', up); num.removeEventListener('pointercancel', up);
+      c.classList.remove('drag-touch'); clear(); sc.style.scrollSnapType = '';
+      if (!target) return;
+      const other = byId(target.dataset.id); if (!other) return;
+      state.tracks.splice(idxOf(t.id), 1);
+      state.tracks.splice(idxOf(other.id) + (after ? 1 : 0), 0, t);
+      render(); scheduleSave();
+    };
+    num.addEventListener('pointermove', move); num.addEventListener('pointerup', up); num.addEventListener('pointercancel', up);
+  });
   c.addEventListener('dragover', e => {
     if (![...e.dataTransfer.types].includes('text/x-regia')) return;
     e.preventDefault();
@@ -1351,7 +1532,8 @@ function updateRope(){
 function centerOn(id){
   const c = cards.get(id); if (!c) return;
   const sc = $('#scroller');
-  const target = c.offsetLeft + c.offsetWidth/2 - sc.clientWidth/2 + 140;
+  const zoom = parseFloat(getComputedStyle($('#strip')).zoom) || 1;
+  const target = (c.offsetLeft + c.offsetWidth/2) * zoom - sc.clientWidth/2 + (window.innerWidth > 1100 ? 140 : 0);
   sc.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
 }
 
@@ -1532,6 +1714,7 @@ function stemUiTick(){
     stemUiRaf = 0;
     const busy = stemAnalysis.running || stemAnalysis.queue.length;
     const rp = stemAnalysis.prog[stemAnalysis.running];
+    $('#menuBtn .prog').textContent = busy ? (stemAnalysis.running ? Math.round((rp||0)*100) + '%' : '…') : '';
     $('#stemsBtn .prog').textContent = busy ? (stemAnalysis.running ? Math.round((rp||0)*100) + '%' : '…') + (stemAnalysis.queue.length ? ' +' + stemAnalysis.queue.length : '') : '';
     updateStemChips();
     if ($('#stemModal').classList.contains('open')) {

@@ -30,3 +30,13 @@ Un solo file (`index.html`), nessuna installazione: aprilo con **Google Chrome**
 - **Loop** (↻) per le musiche d'atmosfera.
 - Clic sulla forma d'onda in basso per spostarti nella traccia in onda; negli ultimi 10 secondi il riquadro lampeggia.
 - La scaletta (file audio compresi) viene salvata nel browser e ritrovata alla riapertura.
+
+## Smartphone e tablet
+L'interfaccia si adatta da sola (sul PC resta identica):
+- **Tablet**: stessa disposizione del PC, con le impostazioni raccolte nel menu ☰ e i comandi Pausa / Sfuma / Stop sempre visibili.
+- **Smartphone verticale**: le canzoni scorrono una alla volta con il dito; in basso la traccia in onda, Pausa / Sfuma / Stop e il grande pulsante GO.
+- **Smartphone orizzontale**: canzoni a sinistra, comandi di regia in colonna a destra.
+- Per riordinare le canzoni col dito, trascina la maniglia ⋮⋮ (la lista scorre da sola vicino ai bordi).
+- Lo schermo resta acceso durante lo spettacolo; su iPhone/iPad l'audio suona anche con l'interruttore silenzioso attivo (iOS 16.4 o successivo).
+- Su iPhone/iPad il browser non permette di scegliere la periferica d'uscita: il comando viene nascosto e si usa l'uscita del sistema (cuffie, Bluetooth, AirPlay…).
+- Sul telefono la pagina va aperta da un indirizzo web (es. GitHub Pages): i file locali non si aprono comodamente da smartphone.
