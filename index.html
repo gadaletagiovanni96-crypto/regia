@@ -1045,6 +1045,7 @@ async function load(){
 /* ---------------- Adding files ---------------- */
 const AUDIO_RE = /\.(mp3|wav|m4a|aac|ogg|oga|flac|opus|webm|aif|aiff|wma)$/i;
 function addFiles(files, target = 'cue'){
+  persistAsked = false; askPersist();
   const list = [...files].filter(f => (f.type && f.type.startsWith('audio/')) || AUDIO_RE.test(f.name));
   if (!list.length) { toast('Nessun file audio riconosciuto'); return; }
   list.sort((a,b) => a.name.localeCompare(b.name, 'it', { numeric: true }));
@@ -1818,7 +1819,17 @@ let toastTimer;
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2200); }
 
 /* ---------------- Boot ---------------- */
+// chiede al browser di non cancellare mai da solo i dati salvati (archivio "persistente")
+let persistAsked = false;
+async function askPersist(){
+  if (persistAsked || !navigator.storage || !navigator.storage.persist) return;
+  persistAsked = true;
+  try { if (!(await navigator.storage.persisted())) await navigator.storage.persist(); } catch(e){}
+}
+window.addEventListener('pointerdown', askPersist, { once: true, capture: true });
+
 (async function boot(){
+  askPersist();
   await load();
   $('#showTitle').value = state.title; document.title = 'Regia — ' + state.title;
   $('#bgSec').classList.toggle('open', !!state.settings.bgOpen);
