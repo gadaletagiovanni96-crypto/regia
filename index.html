@@ -100,17 +100,34 @@ main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .addcard .plus{font-size:40px;line-height:1;color:var(--accent);margin-bottom:6px}
 
 /* ---------- Sottofondi ---------- */
-#bgSec{border-top:1px solid var(--line);background:rgba(13,16,23,.7);padding:10px 22px 12px;position:relative}
+#bgSec{position:absolute;left:0;right:0;bottom:0;z-index:20;border-top:1px solid var(--line);background:rgba(13,16,23,.94);backdrop-filter:blur(12px);
+  box-shadow:0 -20px 50px -20px #000;transform:translateY(calc(100% - 40px));transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+#bgSec.open{transform:none}
+#bgBody{padding:4px 22px 12px}
+.bg-handle{display:flex;align-items:center;gap:12px;height:40px;padding:0 22px;cursor:pointer;font-size:13px;color:var(--muted);user-select:none}
+.bg-handle:hover{background:rgba(255,255,255,.025)}
+.bg-handle b{color:var(--text);font-size:14px;letter-spacing:.02em}
+.bg-handle .chev{width:18px;height:18px;transition:transform .28s}
+#bgSec.open .bg-handle .chev{transform:rotate(180deg)}
+.bglive{display:none;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--accent2);padding:3px 10px;border-radius:999px;background:rgba(34,211,238,.12);max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bglive.on{display:inline-flex}
+.bglive i{width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 8px var(--accent2);animation:pulse 1.2s infinite;flex:none}
+.bghold{font-size:12px;color:var(--warn)}
+main{padding-bottom:40px}
 #bgSec.dropzone{background:rgba(34,211,238,.08);box-shadow:inset 0 0 0 2px var(--accent2)}
 .bg-head{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-size:13px;color:var(--muted)}
 .bg-head b{color:var(--text);font-size:14px;letter-spacing:.02em}
-.bg-head .tag{font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(34,211,238,.1);color:var(--accent2);font-weight:700}
+.bg-head .tag{white-space:nowrap;font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(34,211,238,.1);color:var(--accent2);font-weight:700}
 #bgPads{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px;min-height:84px}
 #bgPads::-webkit-scrollbar{height:8px} #bgPads::-webkit-scrollbar-thumb{background:#273046;border-radius:8px}
 .pad{flex:none;width:400px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 10px;position:relative;overflow:hidden;--hue:190;transition:border-color .2s, box-shadow .2s}
 .pad .pfill{position:absolute;left:0;bottom:0;height:3px;width:0;background:hsl(var(--hue) 85% 62%)}
 .pad.on{border-color:var(--accent2);box-shadow:0 0 0 1px var(--accent2),0 10px 30px -14px var(--accent2)}
 .pad.fading{border-color:#3f7f8c}
+.pad.held{border-color:#5b4a1f}
+.pad.held .pfill{background:var(--warn)}
+.pad.held .ptime{color:var(--warn)}
+.iconbtn:disabled{opacity:.3;cursor:default;background:none}
 .padgo{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;background:hsl(var(--hue) 45% 22%);border:1px solid hsl(var(--hue) 50% 35%);color:hsl(var(--hue) 90% 75%);transition:.12s;position:relative}
 .padgo:hover{filter:brightness(1.2)} .padgo:active{transform:scale(.95)}
 .padgo svg{width:24px;height:24px}
@@ -179,7 +196,7 @@ main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .knob.active .kv{color:var(--accent2)}
 
 /* empty */
-#empty{position:absolute;inset:0 0 150px 0;display:grid;place-items:center;pointer-events:none}
+#empty{position:absolute;inset:0 0 40px 0;display:grid;place-items:center;pointer-events:none}
 #empty .box{pointer-events:auto;text-align:center;padding:48px 56px;border:2px dashed #334060;border-radius:28px;background:rgba(21,26,36,.6);max-width:560px}
 #empty h2{margin:10px 0 6px;font-size:26px}
 #empty p{color:var(--muted);margin:0 0 20px;line-height:1.5}
@@ -274,7 +291,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(1
       <span><span class="kbd">Spazio</span> GO</span>
       <span><span class="kbd">←</span> <span class="kbd">→</span> sposta la prossima</span>
       <span><span class="kbd">1</span>…<span class="kbd">9</span> <span class="kbd">0</span> <span class="kbd">Q</span>… avvia subito la traccia</span>
-      <span><span class="kbd">⇧</span>+<span class="kbd">1</span>… sottofondi</span>
+      <span><span class="kbd">Tab</span> sottofondi · <span class="kbd">⇧</span>+<span class="kbd">1</span>… avviali</span>
       <span><span class="kbd">P</span> pausa</span>
       <span><span class="kbd">F</span> sfuma tutto</span>
       <span><span class="kbd">Esc</span> stop</span>
@@ -283,14 +300,24 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(1
   </div>
   <div id="scroller"><div id="strip"><div class="rope"></div><div class="rope-fill" id="ropeFill"></div></div></div>
   <section id="bgSec">
-    <div class="bg-head">
+    <div class="bg-handle" id="bgHandle" title="Apri / chiudi i sottofondi (tasto Tab)">
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
       <b>🎵 Sottofondi &amp; effetti</b>
+      <span id="bgCount"></span>
+      <span class="bglive" id="bgLive"><i></i><span></span></span>
+      <span class="bghold" id="bgHold"></span>
+      <div class="spacer" style="flex:1"></div>
+      <span><span class="kbd">Tab</span> apri / chiudi</span>
+    </div>
+    <div id="bgBody">
+    <div class="bg-head">
       <span class="tag">non fanno avanzare la scaletta</span>
-      <span>Partono e si fermano col loro pulsante (o <span class="kbd">⇧ Shift</span> + numero). Sottofondo e scaletta si escludono: quando parte uno, l'altro si ferma.</span>
+      <span>Avvio con il pulsante o <span class="kbd">⇧</span>+numero · se parte uno, la scaletta si ferma (e viceversa) · un sottofondo interrotto riprende da dove era rimasto (⏮ = da capo)</span>
       <div class="spacer" style="flex:1"></div>
       <button class="btn small" id="bgAddBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Aggiungi sottofondo</button>
     </div>
     <div id="bgPads"></div>
+    </div>
   </section>
   <input type="file" id="bgFileInput" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.opus,.webm" multiple hidden>
   <div id="empty">
@@ -582,7 +609,7 @@ function applyEq(t, instant){
   t.gain.gain.setTargetAtTime(dbToGain(t.vol), now, tc);
 }
 
-function onEnded(t){ if (isActive(t)) { t.status = 'done'; refreshStates(); } }
+function onEnded(t){ if (t.kind === 'bg') t.resumeAt = 0; if (isActive(t)) { t.status = 'done'; refreshStates(); } }
 
 /* Stems: out = Altro·mix + (Voce−Altro)·V + (Batteria−Altro)·D + (Basso−Altro)·B
    (con tutto al 100% si sente esattamente il brano originale) */
@@ -699,7 +726,9 @@ async function playTrack(t){
   clearTimeout(t._fadeTimer);
   const g = t.fade.gain, now = ctx.currentTime;
   g.cancelScheduledValues(now); g.setValueAtTime(1, now);
-  try { t.media.currentTime = 0; } catch(e){}
+  // i sottofondi riprendono dal punto in cui erano stati interrotti
+  const startAt = isBg && t.resumeAt > 0 && t.resumeAt < (t.duration || Infinity) - 0.3 ? t.resumeAt : 0;
+  try { t.media.currentTime = startAt; } catch(e){}
   t.status = 'live';
   if (!isBg) state.onAirId = t.id;
   const p = t.media.play();
@@ -714,6 +743,7 @@ function fadeOut(t, secs){
   g.cancelScheduledValues(now);
   g.setValueAtTime(g.value, now);
   g.linearRampToValueAtTime(0, now + secs);
+  if (t.kind === 'bg' && t.status !== 'fading') t._fadePos = t.media.currentTime;   // memorizza il punto d'interruzione
   t.status = 'fading';
   clearTimeout(t._fadeTimer);
   t._fadeTimer = setTimeout(() => { if (t.status === 'fading') stopTrack(t); }, secs*1000 + 60);
@@ -722,6 +752,11 @@ function fadeOut(t, secs){
 
 function stopTrack(t){
   clearTimeout(t._fadeTimer);
+  if (t.kind === 'bg' && isActive(t)) {
+    const pos = t.status === 'fading' && t._fadePos != null ? t._fadePos : t.media.currentTime;
+    t.resumeAt = pos < (t.duration || Infinity) - 0.3 ? pos : 0;
+    t._fadePos = null; scheduleSave();
+  }
   t.el.pause(); if (t.bp) t.bp.pause();
   try { t.media.currentTime = 0; } catch(e){}
   t.fade.gain.cancelScheduledValues(ctx.currentTime);
@@ -836,7 +871,7 @@ const putBlob = (id, blob) => idb('blobs', 'readwrite', s => s.put(blob, id)).ca
 const delBlob = id => idb('blobs', 'readwrite', s => s.delete(id)).catch(()=>{});
 let saveTimer = null;
 function scheduleSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); }
-const meta = t => ({ id:t.id, name:t.name, eq:t.eq, vol:t.vol, loop:t.loop, peaks:t.peaks, duration:t.duration, hue:t.hue, stems:t.stems, stemMix:t.stemMix });
+const meta = t => ({ id:t.id, name:t.name, eq:t.eq, vol:t.vol, loop:t.loop, peaks:t.peaks, duration:t.duration, hue:t.hue, stems:t.stems, stemMix:t.stemMix, resumeAt:t.resumeAt || 0 });
 function save(){
   const show = {
     title: state.title, settings: state.settings, playheadId: state.playheadId,
@@ -870,7 +905,7 @@ function addFiles(files, target = 'cue'){
   list.forEach((f, i) => {
     const name = f.name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ').replace(/^\d{1,3}\s*(?:[-.)]\s*|\s+)/, '').trim() || f.name;
     const t = makeTrack({ name, hue: (hueBase + (state.tracks.length + state.bgs.length + i) * 47) % 360 }, f);
-    if (target === 'bg') { t.kind = 'bg'; state.bgs.push(t); } else state.tracks.push(t);
+    if (target === 'bg') { t.kind = 'bg'; state.bgs.push(t); state.settings.bgOpen = true; $('#bgSec').classList.add('open'); } else state.tracks.push(t);
     putBlob(t.id, f);
     queuePeaks(t);
   });
@@ -882,13 +917,14 @@ function addFiles(files, target = 'cue'){
 $('#addBtn').onclick = $('#emptyAdd').onclick = () => $('#fileInput').click();
 $('#fileInput').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
 $('#bgAddBtn').onclick = () => $('#bgFileInput').click();
+$('#bgHandle').onclick = () => setBgOpen(!$('#bgSec').classList.contains('open'));
 $('#bgFileInput').addEventListener('change', e => { addFiles(e.target.files, 'bg'); e.target.value = ''; });
 
 let dragDepth = 0;
 const hasFiles = e => [...(e.dataTransfer?.types || [])].includes('Files');
 window.addEventListener('dragenter', e => { if (hasFiles(e)) { dragDepth++; document.body.classList.add('dragover'); } });
 window.addEventListener('dragleave', e => { if (hasFiles(e) && --dragDepth <= 0) { dragDepth = 0; document.body.classList.remove('dragover'); } });
-window.addEventListener('dragover', e => { if (hasFiles(e)) { e.preventDefault(); $('#bgSec').classList.toggle('dropzone', !!e.target.closest?.('#bgSec')); } });
+window.addEventListener('dragover', e => { if (hasFiles(e)) { e.preventDefault(); const overBg = !!e.target.closest?.('#bgSec'); $('#bgSec').classList.toggle('dropzone', overBg); if (overBg && !$('#bgSec').classList.contains('open')) setBgOpen(true); } });
 window.addEventListener('drop', e => {
   if (!hasFiles(e)) return;
   e.preventDefault(); dragDepth = 0; document.body.classList.remove('dragover'); $('#bgSec').classList.remove('dropzone');
@@ -1174,6 +1210,7 @@ function buildPad(t, i){
       <div class="pname" title="Doppio clic per rinominare"></div>
       <div class="ptime"></div>
       <div class="pbtns">
+        <button class="iconbtn rewb" title="Riporta all'inizio (altrimenti riprende da dove si era fermato)"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="2.6" height="14" rx="1"/><path d="M19 5.5v13L9 12z"/></svg></button>
         <button class="iconbtn loopb ${t.loop ? 'on' : ''}" title="Ripeti in loop">${ICON.loop}</button>
         <button class="iconbtn tocue" title="Sposta nella scaletta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
         <button class="iconbtn delb" title="Rimuovi">${ICON.del}</button>
@@ -1186,6 +1223,7 @@ function buildPad(t, i){
   p.querySelector('.padgo').addEventListener('click', () => toggleBg(t));
   p.querySelector('.loopb').addEventListener('click', e => { setLoop(t, !t.loop); e.currentTarget.classList.toggle('on', t.loop); refreshBg(); scheduleSave(); });
   p.querySelector('.tocue').addEventListener('click', () => moveKind(t));
+  p.querySelector('.rewb').addEventListener('click', () => rewindBg(t));
   p.querySelector('.delb').addEventListener('click', () => removeTrack(t));
   name.addEventListener('dblclick', () => { name.contentEditable = 'true'; name.focus(); document.getSelection().selectAllChildren(name); });
   name.addEventListener('blur', () => { name.contentEditable = 'false'; const n = name.textContent.trim(); if (n) t.name = n; name.textContent = t.name; scheduleSave(); });
@@ -1198,13 +1236,33 @@ function toggleBg(t){
 }
 function updatePad(t){
   const p = pads.get(t.id); if (!p) return;
-  const act = isActive(t);
+  const act = isActive(t), held = !act && t.resumeAt > 0;
   p.querySelector('.ptime').textContent = act
     ? (t.status === 'fading' ? 'sfuma… ' : '▶ ') + fmt(t.media.currentTime) + ' / ' + fmt(t.duration) + (t.loop ? ' · loop' : '')
-    : fmt(t.duration) + (t.loop ? ' · loop' : '');
-  p.querySelector('.pfill').style.width = (act && t.duration ? t.media.currentTime / t.duration * 100 : 0) + '%';
+    : held ? '⏸ riprende da ' + fmt(t.resumeAt) + ' / ' + fmt(t.duration) : fmt(t.duration) + (t.loop ? ' · loop' : '');
+  const pos = act ? t.media.currentTime : held ? t.resumeAt : 0;
+  p.querySelector('.pfill').style.width = (t.duration ? pos / t.duration * 100 : 0) + '%';
+  p.classList.toggle('held', held);
+  const rw = p.querySelector('.rewb'); if (rw) rw.disabled = !(held || act);
+}
+function rewindBg(t){
+  t.resumeAt = 0;
+  if (isActive(t)) t.media.currentTime = 0;
+  updatePad(t); updateBgHandle(); scheduleSave();
+}
+function setBgOpen(v){
+  state.settings.bgOpen = v; $('#bgSec').classList.toggle('open', v); scheduleSave();
+}
+function updateBgHandle(){
+  const live = state.bgs.filter(t => t.status === 'live' || t.status === 'fading');
+  const held = state.bgs.filter(t => !isActive(t) && t.resumeAt > 0).length;
+  $('#bgCount').textContent = state.bgs.length ? '(' + state.bgs.length + ')' : '';
+  const L = $('#bgLive'); L.classList.toggle('on', live.length > 0);
+  L.querySelector('span').textContent = live.length ? 'IN ONDA: ' + live.map(t => t.name).join(', ') : '';
+  $('#bgHold').textContent = held ? '⏸ ' + held + ' in pausa' : '';
 }
 function refreshBg(){
+  updateBgHandle();
   for (const t of state.bgs) {
     const p = pads.get(t.id); if (!p) continue;
     p.classList.toggle('on', t.status === 'live');
@@ -1521,6 +1579,7 @@ $('#pauseBtn').addEventListener('click', togglePause);
 $('#menuReset').addEventListener('click', () => {
   stopAll();
   state.tracks.forEach(t => t.status = 'idle');
+  state.bgs.forEach(t => { t.resumeAt = 0; t.status = 'idle'; });
   state.playheadId = state.tracks[0]?.id || null; state.onAirId = null;
   refreshStates(); scheduleSave(); $('#scroller').scrollTo({ left: 0, behavior: 'smooth' });
 });
@@ -1542,6 +1601,7 @@ document.addEventListener('keydown', e => {
   if (tag === 'input' || tag === 'select' || tag === 'textarea' || e.target.isContentEditable) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if ($('#stemModal').classList.contains('open')) { if (e.key === 'Escape') $('#stemModal').classList.remove('open'); return; }
+  if (e.key === 'Tab') { e.preventDefault(); setBgOpen(!$('#bgSec').classList.contains('open')); return; }
   if (e.shiftKey && /^(Digit|Numpad)\d$/.test(e.code)) {
     e.preventDefault();
     const d = +e.code.slice(-1), t = state.bgs[d === 0 ? 9 : d - 1];
@@ -1578,6 +1638,7 @@ function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add
 (async function boot(){
   await load();
   $('#showTitle').value = state.title; document.title = 'Regia — ' + state.title;
+  $('#bgSec').classList.toggle('open', !!state.settings.bgOpen);
   $('#goMode').value = state.settings.goMode; $('#fadeSec').value = state.settings.fade; $('#fadeSec').disabled = state.settings.goMode !== 'fade';
   render();
   await refreshDevices().catch(()=>{});
