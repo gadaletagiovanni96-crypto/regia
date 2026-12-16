@@ -23,19 +23,19 @@ select,input{font:inherit;color:inherit}
 .kbd{display:inline-block;padding:1px 6px;border-radius:6px;border:1px solid #3a4459;border-bottom-width:2px;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.02em}
 
 /* ---------- Header ---------- */
-header{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);background:rgba(10,12,17,.6);backdrop-filter:blur(10px)}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid var(--line);background:rgba(10,12,17,.6);backdrop-filter:blur(10px)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em}
 .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;box-shadow:0 6px 20px -6px var(--accent)}
 .logo svg{width:20px;height:20px}
 #showTitle{font-size:17px;font-weight:600;background:transparent;border:1px solid transparent;border-radius:10px;padding:6px 10px;min-width:160px;max-width:340px}
 #showTitle:hover{border-color:var(--line)} #showTitle:focus{outline:none;border-color:var(--accent);background:var(--bg2)}
 .spacer{flex:1}
-.ctrl{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:13px;color:var(--muted)}
-.ctrl select{background:transparent;border:none;color:var(--text);font-size:13px;max-width:240px;outline:none;cursor:pointer}
+.ctrl{white-space:nowrap;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:13px;color:var(--muted)}
+.ctrl select{background:transparent;border:none;color:var(--text);font-size:13px;max-width:200px;outline:none;cursor:pointer}
 .ctrl select option{background:var(--panel);color:var(--text)}
 .ctrl input[type=number]{width:46px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:3px 6px;color:var(--text);text-align:center}
 .ctrl svg{width:16px;height:16px;flex:none}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:13px;font-weight:600;transition:.15s}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:13px;font-weight:600;transition:.15s}
 .btn:hover{background:#232b3d;border-color:#36405a}
 .btn.primary{background:linear-gradient(135deg,var(--accent),#5b8cff);border-color:transparent;box-shadow:0 8px 24px -10px var(--accent)}
 .btn.primary:hover{filter:brightness(1.1)}
@@ -48,7 +48,7 @@ main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .stage-head > span:first-child{white-space:nowrap}
 .stage-head{display:flex;align-items:center;gap:12px;padding:14px 22px 0;color:var(--muted);font-size:13px}
 .stage-head b{color:var(--text)}
-#scroller{flex:1;overflow-x:auto;overflow-y:hidden;padding:0 22px;scroll-behavior:smooth}
+#scroller{flex:1;overflow-x:auto;overflow-y:auto;padding:0 22px;scroll-behavior:smooth}
 #scroller::-webkit-scrollbar{height:10px} #scroller::-webkit-scrollbar-thumb{background:#273046;border-radius:10px}
 #strip{position:relative;display:flex;gap:22px;padding:50px 40px 14px;width:max-content;min-height:100%;align-items:flex-start}
 .rope{position:absolute;left:0;right:0;top:30px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,#2c3449 0 10px,#232a3b 10px 14px)}
@@ -92,7 +92,6 @@ main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:6px 0 8px;font-variant-numeric:tabular-nums}
 .meta .rem{color:var(--text);font-weight:700}
 .wave{width:100%;height:42px;display:block;border-radius:8px;background:var(--bg2)}
-.knobs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
 .card-actions{display:flex;gap:8px;margin-top:10px}
 .card-actions .btn{flex:1;justify-content:center}
 
@@ -123,13 +122,54 @@ main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .ptime{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:2px}
 .pad.on .ptime{color:var(--accent2);font-weight:700}
 .pbtns{display:flex;gap:2px;margin-top:2px;margin-left:-6px}
-.pknobs{display:flex;gap:0}
-.pknobs .knob svg{width:34px;height:34px}
-.pknobs .knob .kv{font-size:10px;min-height:12px}
-.pknobs .knob .kl{font-size:8.5px;letter-spacing:.04em}
 .pad-add{flex:none;width:170px;border:2px dashed #303a52;border-radius:14px;display:grid;place-items:center;color:var(--muted);font-size:13px;cursor:pointer;text-align:center;transition:.2s}
 .pad-add:hover{border-color:var(--accent2);color:var(--text)}
 .bg-empty{color:var(--dim);font-size:13px;align-self:center}
+
+/* ---------- Pannello manopole con schede EQ / STEMS ---------- */
+.kpanel{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.ktabs{display:flex;align-items:center;gap:4px;margin-bottom:4px;min-height:20px}
+.ktab{font-size:10px;font-weight:800;letter-spacing:.1em;padding:3px 8px;border-radius:999px;color:var(--muted);background:transparent;border:1px solid transparent}
+.ktab.on{background:var(--bg2);border-color:var(--line);color:var(--text)}
+.ktab.st.on{color:#f0abfc;border-color:#6b3a78}
+.ktabs .spacer{flex:1}
+.novox{font-size:10px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:999px;border:1px solid #4a3a5a;color:#e9b6ff;background:rgba(192,132,252,.08)}
+.novox.on{background:#c084fc;color:#1e0730;border-color:#c084fc;box-shadow:0 0 14px -2px #c084fc}
+.stchip{font-size:10px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:rgba(124,92,255,.15);color:#c4b5fd}
+.krow{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.krow[hidden]{display:none}
+.pad .kpanel{margin:0;padding:0;border:none}
+.pad .ktabs{margin-bottom:0;min-height:16px;gap:2px}
+.pad .ktab,.pad .novox,.pad .stchip{font-size:8.5px;padding:2px 6px}
+.pad .krow{gap:0}
+.pad .krow .knob svg{width:34px;height:34px}
+.pad .krow .knob .kv{font-size:10px;min-height:12px}
+.pad .krow .knob .kl{font-size:8.5px;letter-spacing:.04em}
+
+/* ---------- Finestra analisi stems ---------- */
+#stemModal{position:fixed;inset:0;background:rgba(5,7,12,.72);backdrop-filter:blur(6px);display:none;place-items:center;z-index:80}
+#stemModal.open{display:grid}
+.modal{width:min(760px,94vw);max-height:88vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#1a2030,#131823);border:1px solid var(--line);border-radius:22px;box-shadow:0 40px 120px -30px #000}
+.modal header{border:none;background:none;padding:20px 24px 6px;display:flex;align-items:center;gap:12px}
+.modal h3{margin:0;font-size:20px}
+.modal .intro{padding:0 24px 12px;color:var(--muted);font-size:13px;line-height:1.55}
+.modal .intro b{color:var(--text)}
+.engine{margin:0 24px 12px;padding:10px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:13px;display:flex;gap:10px;align-items:center}
+.engine .bar{flex:1;height:6px;border-radius:6px;background:#232a3b;overflow:hidden}
+.engine .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.slist{overflow:auto;padding:0 16px;flex:1}
+.srow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:9px 10px;border-radius:12px}
+.srow:hover{background:rgba(255,255,255,.03)}
+.srow input{width:18px;height:18px;accent-color:var(--accent)}
+.srow .sn{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .sk{font-size:11px;color:var(--dim);margin-left:6px;font-weight:500}
+.srow .sd{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.srow .ss{font-size:12px;min-width:150px;text-align:right;display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.ok{color:var(--next);font-weight:700} .err{color:var(--live);font-weight:700} .run{color:var(--accent2);font-weight:700}
+.mini{height:5px;width:70px;border-radius:5px;background:#232a3b;overflow:hidden;display:inline-block}
+.mini i{display:block;height:100%;background:var(--accent2)}
+.modal footer{all:unset;display:flex;gap:10px;align-items:center;padding:14px 24px 20px;border-top:1px solid var(--line);margin-top:8px}
+#stemsBtn .prog{font-variant-numeric:tabular-nums;color:var(--accent2)}
 
 /* knob */
 .knob{display:flex;flex-direction:column;align-items:center;gap:2px;user-select:none;touch-action:none}
@@ -220,6 +260,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(1
   </div>
 
   <button class="btn primary" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Aggiungi tracce</button>
+  <button class="btn" id="stemsBtn" title="Separazione stems: togli la voce o altri strumenti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/></svg>Stems <span class="prog"></span></button>
   <button class="btn" id="menuReset" title="Riporta la scaletta all'inizio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Dall'inizio</button>
   <button class="btn" id="menuClear" title="Svuota la scaletta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
   <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.opus,.webm" multiple hidden>
@@ -245,7 +286,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(1
     <div class="bg-head">
       <b>🎵 Sottofondi &amp; effetti</b>
       <span class="tag">non fanno avanzare la scaletta</span>
-      <span>Partono e si fermano col loro pulsante (o <span class="kbd">⇧ Shift</span> + numero) e non interrompono la traccia in onda.</span>
+      <span>Partono e si fermano col loro pulsante (o <span class="kbd">⇧ Shift</span> + numero). Sottofondo e scaletta si escludono: quando parte uno, l'altro si ferma.</span>
       <div class="spacer" style="flex:1"></div>
       <button class="btn small" id="bgAddBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Aggiungi sottofondo</button>
     </div>
@@ -294,6 +335,168 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(1
 <div id="dropOverlay"><div style="text-align:center">Rilascia per aggiungere alla scaletta<br><small style="font-size:16px;font-weight:600;opacity:.8">…oppure rilascia sulla fascia «Sottofondi» in basso</small></div></div>
 <div id="toast"></div>
 
+<div id="stemModal">
+  <div class="modal">
+    <header>
+      <h3>🎚 Stems — separa voce e strumenti</h3>
+      <div class="spacer" style="flex:1"></div>
+      <button class="iconbtn" id="stemClose" title="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <div class="intro">
+      Scegli i brani da analizzare: un'intelligenza artificiale (HTDemucs) li divide in <b>Voce</b>, <b>Batteria</b>, <b>Basso</b> e <b>Altro</b>.
+      Sui brani analizzati compare la scheda <b>STEMS</b> con le manopole e il pulsante <b>🎤 Senza voce</b> (ideale per le basi da cantare).<br>
+      La prima volta serve internet per scaricare il modello (~170 MB, una volta sola). L'analisi lavora in background e il risultato resta salvato:
+      con scheda video (WebGPU) richiede pochi minuti per brano, sul solo processore molto di più. <b>Meglio farla durante le prove, non durante lo spettacolo.</b>
+    </div>
+    <div class="engine"><span id="engLbl">Modello non ancora scaricato</span><div class="bar"><i id="engBar"></i></div></div>
+    <div class="slist" id="slist"></div>
+    <footer>
+      <button class="btn small" id="selAll">Seleziona tutti</button>
+      <button class="btn small" id="selNone">Nessuno</button>
+      <div class="spacer" style="flex:1"></div>
+      <button class="btn small" id="stemCancel" hidden>Interrompi analisi</button>
+      <button class="btn primary" id="stemGo">Analizza selezionati</button>
+    </footer>
+  </div>
+</div>
+
+<script type="text/plain" id="stemWorkerSrc">
+/* Worker di separazione stems — basato su demucs-web (MIT, timcsy) e HTDemucs di Meta (MIT).
+   Gira in background: non blocca mai la regia. */
+const SAMPLE_RATE = 44100, FFT_SIZE = 4096, HOP_SIZE = 1024, TRAINING_SAMPLES = 343980,
+      MODEL_SPEC_BINS = 2048, MODEL_SPEC_FRAMES = 336, SEGMENT_OVERLAP = 0.25;
+let session = null, ep = 'wasm';
+
+const fftTw = new Map(), ifftTw = new Map(), hann = new Map();
+function tw(n, inv){ const m = inv ? ifftTw : fftTw; if (m.has(n)) return m.get(n);
+  const re = new Float32Array(n/2), im = new Float32Array(n/2);
+  for (let k = 0; k < n/2; k++){ const a = (inv ? 2 : -2) * Math.PI * k / n; re[k] = Math.cos(a); im[k] = Math.sin(a); }
+  const r = { re, im }; m.set(n, r); return r; }
+function hannW(n){ if (hann.has(n)) return hann.get(n); const w = new Float32Array(n); for (let i = 0; i < n; i++) w[i] = 0.5*(1 - Math.cos(2*Math.PI*i/n)); hann.set(n, w); return w; }
+const revCache = new Map();
+function revTable(n){ if (revCache.has(n)) return revCache.get(n); const bits = Math.log2(n)|0, r = new Uint32Array(n);
+  for (let i = 0; i < n; i++){ let x = i, y = 0; for (let b = 0; b < bits; b++){ y = (y<<1)|(x&1); x >>= 1; } r[i] = y; } revCache.set(n, r); return r; }
+function fftCore(re, im, n, inv){
+  const t = tw(n, inv);
+  for (let size = 2; size <= n; size *= 2){ const h = size/2, step = n/size;
+    for (let i = 0; i < n; i += size) for (let j = 0; j < h; j++){
+      const k = j*step, tr = t.re[k], ti = t.im[k], a = i+j, b = a+h;
+      const or = re[b]*tr - im[b]*ti, oi = re[b]*ti + im[b]*tr, er = re[a], ei = im[a];
+      re[a] = er+or; im[a] = ei+oi; re[b] = er-or; im[b] = ei-oi; } }
+}
+function fft(reOut, imOut, reIn, n){ const r = revTable(n); for (let i = 0; i < n; i++){ reOut[i] = reIn[r[i]]; imOut[i] = 0; } fftCore(reOut, imOut, n, false); }
+function ifft(reOut, imOut, reIn, imIn, n){ const r = revTable(n); for (let i = 0; i < n; i++){ reOut[i] = reIn[r[i]]; imOut[i] = imIn[r[i]]; } fftCore(reOut, imOut, n, true); for (let i = 0; i < n; i++){ reOut[i] /= n; imOut[i] /= n; } }
+function stft(sig, n, hop){
+  const frames = Math.floor((sig.length - n)/hop) + 1, bins = n/2 + 1, w = hannW(n), sc = 1/Math.sqrt(n);
+  const R = new Float32Array(frames*bins), I = new Float32Array(frames*bins), fr = new Float32Array(n), fi = new Float32Array(n), wf = new Float32Array(n);
+  for (let f = 0; f < frames; f++){ const s = f*hop; for (let i = 0; i < n; i++) wf[i] = sig[s+i]*w[i]; fft(fr, fi, wf, n);
+    const o = f*bins; for (let k = 0; k < bins; k++){ R[o+k] = fr[k]*sc; I[o+k] = fi[k]*sc; } }
+  return { real: R, imag: I, numFrames: frames, numBins: bins };
+}
+function istft(R, I, frames, bins, n, hop, length){
+  const out = new Float32Array(length), ws = new Float32Array(length), w = hannW(n), sc = Math.sqrt(n);
+  const fr = new Float32Array(n), fi = new Float32Array(n), or = new Float32Array(n), oi = new Float32Array(n);
+  for (let f = 0; f < frames; f++){ fr.fill(0); fi.fill(0);
+    for (let k = 0; k < bins; k++){ fr[k] = R[f*bins+k]; fi[k] = I[f*bins+k]; }
+    for (let k = 1; k < bins-1; k++){ fr[n-k] = fr[k]; fi[n-k] = -fi[k]; }
+    ifft(or, oi, fr, fi, n);
+    const s = f*hop; for (let i = 0; i < n && s+i < length; i++){ out[s+i] += or[i]*w[i]*sc; ws[s+i] += w[i]*w[i]; } }
+  for (let i = 0; i < length; i++) if (ws[i] > 1e-8) out[i] /= ws[i];
+  return out;
+}
+function reflectPad(sig, l, r){ const L = sig.length, o = new Float32Array(l+L+r);
+  for (let i = 0; i < l; i++) o[i] = sig[Math.min(l-i, L-1)]; o.set(sig, l);
+  for (let i = 0; i < r; i++) o[l+L+i] = sig[Math.max(0, L-2-i)]; return o; }
+
+function prepareInput(segL, segR){
+  const N = TRAINING_SAMPLES, le = Math.ceil(N/HOP_SIZE), pad = Math.floor(HOP_SIZE/2)*3, padR = pad + le*HOP_SIZE - N, c = FFT_SIZE/2;
+  const sL = stft(reflectPad(reflectPad(segL, pad, padR), c, c), FFT_SIZE, HOP_SIZE);
+  const sR = stft(reflectPad(reflectPad(segR, pad, padR), c, c), FFT_SIZE, HOP_SIZE);
+  const B = MODEL_SPEC_BINS, F = MODEL_SPEC_FRAMES, mag = new Float32Array(4*B*F);
+  for (let f = 0; f < F; f++){ const sf = f+2; for (let b = 0; b < B; b++){ const si = sf*sL.numBins + b, d = b*F + f;
+    mag[d] = sL.real[si]; mag[B*F + d] = sL.imag[si]; mag[2*B*F + d] = sR.real[si]; mag[3*B*F + d] = sR.imag[si]; } }
+  const wave = new Float32Array(2*N); wave.set(segL, 0); wave.set(segR, N);
+  return { wave, mag };
+}
+function ispec(freq, t, ch, length){
+  // ch 0 = sinistro (re=0, im=1), 1 = destro (re=2, im=3)
+  const B = MODEL_SPEC_BINS, F = MODEL_SPEC_FRAMES, PB = B+1, PF = F+4, base = t*4*B*F;
+  const R = new Float32Array(PF*PB), I = new Float32Array(PF*PB);
+  const ro = base + (ch*2)*B*F, io = base + (ch*2+1)*B*F;
+  for (let f = 0; f < F; f++) for (let b = 0; b < B; b++){ const s = b*F + f, d = (f+2)*PB + b; R[d] = freq[ro+s]; I[d] = freq[io+s]; }
+  const len = (PF-1)*HOP_SIZE + FFT_SIZE, out = istft(R, I, PF, PB, FFT_SIZE, HOP_SIZE, len);
+  const off = FFT_SIZE/2 + Math.floor(HOP_SIZE/2)*3;
+  return out.subarray(off, off + length);
+}
+
+async function init(m){
+  importScripts(m.ortBase + 'ort.min.js');
+  ort.env.wasm.wasmPaths = m.ortBase;
+  ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
+  let gpu = false;
+  try { gpu = !!(navigator.gpu && await navigator.gpu.requestAdapter()); } catch(e){}
+  const opts = p => ({ executionProviders: p, graphOptimizationLevel: 'basic' });
+  if (gpu) { try { session = await ort.InferenceSession.create(new Uint8Array(m.model), opts(['webgpu'])); ep = 'webgpu'; } catch(e){ session = null; } }
+  if (!session) { session = await ort.InferenceSession.create(new Uint8Array(m.model), opts(['wasm'])); ep = 'wasm'; }
+  postMessage({ type: 'ready', ep });
+}
+
+async function separate(m){
+  const L = m.left, Rr = m.right, total = L.length, N = TRAINING_SAMPLES, stride = Math.floor(N*(1 - SEGMENT_OVERLAP));
+  const nSeg = Math.max(1, Math.ceil((total - N)/stride) + 1);
+  // ordine tracce del modello: drums, bass, other, vocals — teniamo drums(0), bass(1), vocals(3)
+  const keep = [0, 1, 3];
+  const outs = keep.map(() => [new Float32Array(total), new Float32Array(total)]);
+  const wsum = new Float32Array(total);
+  let seg = 0;
+  for (let start = 0; start < total; start += stride){
+    const end = Math.min(start + N, total), len = end - start;
+    const sL = new Float32Array(N), sR = new Float32Array(N);
+    sL.set(L.subarray(start, end)); sR.set(Rr.subarray(start, end));
+    const inp = prepareInput(sL, sR);
+    const feeds = {}; feeds[session.inputNames[0]] = new ort.Tensor('float32', inp.wave, [1, 2, N]);
+    if (session.inputNames.length > 1) feeds[session.inputNames[1]] = new ort.Tensor('float32', inp.mag, [1, 4, MODEL_SPEC_BINS, MODEL_SPEC_FRAMES]);
+    const res = await session.run(feeds);
+    let time = null, tdims = null, freq = null;
+    for (const name of session.outputNames){ const tn = res[name];
+      if (tn.dims.length === 4 && tn.dims[2] === 2){ time = tn.data; tdims = tn.dims; }
+      else if (tn.dims.length === 5 && tn.dims[2] === 4) freq = tn.data; }
+    if (!time) throw new Error('uscita del modello non riconosciuta');
+    const S = tdims[3];
+    const win = new Float32Array(len);
+    for (let i = 0; i < len; i++) win[i] = Math.min(Math.min(i/(stride*0.5), 1), Math.min((len - i)/(stride*0.5), 1));
+    keep.forEach((t, k) => {
+      for (let ch = 0; ch < 2; ch++){
+        const td = time.subarray((t*2 + ch)*S, (t*2 + ch)*S + S);
+        const fd = freq ? ispec(freq, t, ch, N) : null;
+        const o = outs[k][ch];
+        for (let i = 0; i < len; i++) o[start+i] += (td[i] + (fd ? (fd[i] || 0) : 0)) * win[i];
+      }
+    });
+    for (let i = 0; i < len; i++) wsum[start+i] += win[i];
+    for (const n in res) { try { res[n].dispose && res[n].dispose(); } catch(e){} }
+    seg++;
+    postMessage({ type: 'progress', id: m.id, p: seg/nSeg });
+  }
+  const toI16 = (l, r) => { const o = new Int16Array(2*total);
+    for (let i = 0; i < total; i++){ const w = wsum[i] > 0 ? wsum[i] : 1;
+      o[i] = Math.max(-32768, Math.min(32767, Math.round(l[i]/w*32767)));
+      o[total+i] = Math.max(-32768, Math.min(32767, Math.round(r[i]/w*32767))); }
+    return o; };
+  const drums = toI16(outs[0][0], outs[0][1]), bass = toI16(outs[1][0], outs[1][1]), vocals = toI16(outs[2][0], outs[2][1]);
+  postMessage({ type: 'done', id: m.id, length: total, drums, bass, vocals }, [drums.buffer, bass.buffer, vocals.buffer]);
+}
+
+self.onmessage = async e => {
+  const m = e.data;
+  try {
+    if (m.type === 'init') await init(m);
+    else if (m.type === 'separate') await separate(m);
+  } catch (err) { postMessage({ type: 'error', id: m.id, message: (err && err.message) || String(err) }); }
+};
+
+</script>
+
 <script>
 "use strict";
 /* =========================================================
@@ -338,6 +541,8 @@ function makeTrack(data, blob){
   const t = Object.assign({
     id: uid(), name: 'Traccia', eq: { low: 0, mid: 0, high: 0 }, vol: 0, loop: false,
     peaks: null, duration: 0, hue: Math.floor(Math.random()*360),
+    stems: null,                                   // {sr, length} se analizzata
+    stemMix: { vocals: 100, drums: 100, bass: 100, other: 100 },
   }, data);
   t.blob = blob;
   t.status = 'idle'; // idle | live | paused | fading | done
@@ -347,6 +552,8 @@ function makeTrack(data, blob){
   el.src = t.url;
   el.loop = t.loop;
   t.el = el;
+  t.media = el;          // lettore in uso: <audio> oppure StemPlayer
+  t.sbuf = null; t.bp = null;
   // Catena audio
   t.srcNode = ctx.createMediaElementSource(el);
   t.low = ctx.createBiquadFilter();  t.low.type = 'lowshelf';  t.low.frequency.value = 180;
@@ -354,12 +561,15 @@ function makeTrack(data, blob){
   t.high = ctx.createBiquadFilter(); t.high.type = 'highshelf'; t.high.frequency.value = 4500;
   t.gain = ctx.createGain();
   t.fade = ctx.createGain();
+  // ingressi per gli stems: mix originale + differenze (voce, batteria, basso)
+  t.sg = {};
+  for (const k of ['mix','vocals','drums','bass']) { t.sg[k] = ctx.createGain(); t.sg[k].connect(t.low); }
   t.srcNode.connect(t.low); t.low.connect(t.mid); t.mid.connect(t.high); t.high.connect(t.gain); t.gain.connect(t.fade); t.fade.connect(master);
-  applyEq(t, true);
+  applyEq(t, true); applyStems(t, true);
   el.addEventListener('loadedmetadata', () => {
     if (isFinite(el.duration)) { t.duration = el.duration; updateCardMeta(t); updateTotals(); scheduleSave(); }
   });
-  el.addEventListener('ended', () => { if (!t.loop) { t.status = 'done'; refreshStates(); } });
+  el.addEventListener('ended', () => { if (t.media === el && !t.loop) onEnded(t); });
   el.addEventListener('error', () => toast('Impossibile leggere: ' + t.name));
   return t;
 }
@@ -372,6 +582,97 @@ function applyEq(t, instant){
   t.gain.gain.setTargetAtTime(dbToGain(t.vol), now, tc);
 }
 
+function onEnded(t){ if (isActive(t)) { t.status = 'done'; refreshStates(); } }
+
+/* Stems: out = Altro·mix + (Voce−Altro)·V + (Batteria−Altro)·D + (Basso−Altro)·B
+   (con tutto al 100% si sente esattamente il brano originale) */
+function applyStems(t, instant){
+  const m = t.stemMix, now = ctx.currentTime, tc = instant ? 0.001 : 0.03, o = m.other/100;
+  t.sg.mix.gain.setTargetAtTime(o, now, tc);
+  t.sg.vocals.gain.setTargetAtTime(m.vocals/100 - o, now, tc);
+  t.sg.drums.gain.setTargetAtTime(m.drums/100 - o, now, tc);
+  t.sg.bass.gain.setTargetAtTime(m.bass/100 - o, now, tc);
+}
+function setLoop(t, v){ t.loop = v; t.el.loop = v; if (t.bp) t.bp.setLoop(v); }
+
+/* Lettore sincronizzato a campione per mix + stems (AudioBufferSource) */
+class StemPlayer {
+  constructor(t){ this.t = t; this.src = []; this.offset = 0; this.startedAt = 0; this.paused = true; this.loop = t.loop; }
+  get duration(){ return this.t.sbuf.mix.duration; }
+  get currentTime(){
+    if (this.paused) return this.offset;
+    let p = ctx.currentTime - this.startedAt;
+    if (this.loop) p = p % this.duration;
+    return clamp(p, 0, this.duration);
+  }
+  set currentTime(v){ const was = !this.paused; if (was) this._kill(); this.offset = clamp(v, 0, this.duration); if (was) this._start(); }
+  play(){ if (this.paused) this._start(); return Promise.resolve(); }
+  pause(){ if (this.paused) return; this.offset = this.currentTime; this._kill(); this.paused = true; }
+  setLoop(v){ this.loop = v; this.src.forEach(s => s.loop = v); }
+  _start(){
+    const when = ctx.currentTime + 0.03, nodes = [];
+    for (const k of ['mix','vocals','drums','bass']) {
+      const b = this.t.sbuf[k]; if (!b) continue;
+      const s = ctx.createBufferSource(); s.buffer = b; s.loop = this.loop;
+      s.connect(this.t.sg[k]); s.start(when, Math.min(this.offset, b.duration - 0.001)); nodes.push(s);
+    }
+    nodes[0].onended = () => { if (this.src === nodes) { this.src = []; this.paused = true; this.offset = 0; if (this.t.media === this) onEnded(this.t); } };
+    this.src = nodes; this.startedAt = when - this.offset; this.paused = false;
+  }
+  _kill(){ const s = this.src; this.src = []; s.forEach(n => { n.onended = null; try { n.stop(); } catch(e){} }); }
+}
+
+/* Carica gli stems in memoria (solo per i brani vicini: risparmia RAM) */
+function loadStems(t){
+  if (!t.stems) return Promise.resolve(false);
+  if (t.sbuf) return Promise.resolve(true);
+  if (t.sload) return t.sload;
+  t.sload = (async () => {
+    try {
+      const rec = await idb('blobs', 'readonly', s => s.get(t.id + ':stems'));
+      if (!rec) { t.stems = null; renderTrackUI(t); return false; }
+      const mix = await new OfflineAudioContext(2, 1, rec.sr).decodeAudioData(await t.blob.arrayBuffer());
+      const mk = arr => { const n = rec.length, b = ctx.createBuffer(2, n, rec.sr);
+        for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch), o = ch*n; for (let i = 0; i < n; i++) d[i] = arr[o+i] / 32767; }
+        return b; };
+      if (!t.stems || !byId(t.id)) return false;
+      t.sbuf = { mix, vocals: mk(rec.vocals), drums: mk(rec.drums), bass: mk(rec.bass) };
+      t.bp = new StemPlayer(t);
+      if (isActive(t) && t.media === t.el) switchToStems(t);
+      return true;
+    } catch (e) { console.warn('stems', e); return false; }
+    finally { t.sload = null; }
+  })();
+  return t.sload;
+}
+function switchToStems(t){
+  // passaggio "al volo" dall'<audio> al lettore stems, alla stessa posizione
+  const el = t.el, playing = !el.paused;
+  t.bp.offset = el.currentTime + (playing ? 0.03 : 0); t.bp.setLoop(t.loop);
+  t.media = t.bp;
+  if (playing) { t.bp.play(); el.pause(); }
+}
+function unloadStems(t){
+  if (!t.sbuf) return;
+  if (t.media === t.bp) {
+    if (isActive(t)) { const pos = t.bp.currentTime, playing = !t.bp.paused; t.bp.pause(); t.el.currentTime = pos; t.media = t.el; if (playing) t.el.play(); }
+    else t.media = t.el;
+  }
+  t.sbuf = null; t.bp = null;
+}
+let memTimer;
+function manageStemMemory(){
+  clearTimeout(memTimer);
+  memTimer = setTimeout(() => {
+    const want = new Set();
+    const i = idxOf(state.playheadId);
+    if (i >= 0) { want.add(state.tracks[i]); if (state.tracks[i+1]) want.add(state.tracks[i+1]); }
+    allTracks().forEach(t => { if (isActive(t)) want.add(t); });
+    state.bgs.forEach(t => want.add(t));                       // i sottofondi restano sempre pronti
+    allTracks().forEach(t => { if (!t.stems) return; if (want.has(t)) loadStems(t); else if (!isActive(t)) unloadStems(t); });
+  }, 150);
+}
+
 function isActive(t){ return t.status === 'live' || t.status === 'paused' || t.status === 'fading'; }
 
 async function playTrack(t){
@@ -379,18 +680,29 @@ async function playTrack(t){
   // gestione delle tracce già in onda
   const isBg = t.kind === 'bg';
   const mode = state.settings.goMode;
-  if (!isBg) for (const o of state.tracks) {
-    if (o === t || !isActive(o)) continue;
-    if (mode === 'fade') fadeOut(o, state.settings.fade);
-    else if (mode === 'stop') stopTrack(o);
+  if (!isBg) {
+    for (const o of state.tracks) {
+      if (o === t || !isActive(o)) continue;
+      if (mode === 'fade') fadeOut(o, state.settings.fade);
+      else if (mode === 'stop') stopTrack(o);
+    }
+    // una canzone della scaletta ferma subito tutti i sottofondi
+    for (const b of state.bgs) if (isActive(b)) fadeOut(b, 0.15);
+  } else {
+    // un sottofondo ferma subito la canzone della scaletta in onda (la scaletta non avanza)
+    for (const o of state.tracks) if (isActive(o)) fadeOut(o, 0.15);
   }
+  // se c'è un altro lettore attivo (es. passaggio stems) fermalo
+  if (t.media !== t.el) t.el.pause(); else if (t.bp) t.bp.pause();
+  t.media = t.sbuf ? t.bp : t.el;
+  if (t.stems && !t.sbuf) loadStems(t);
   clearTimeout(t._fadeTimer);
   const g = t.fade.gain, now = ctx.currentTime;
   g.cancelScheduledValues(now); g.setValueAtTime(1, now);
-  try { t.el.currentTime = 0; } catch(e){}
+  try { t.media.currentTime = 0; } catch(e){}
   t.status = 'live';
   if (!isBg) state.onAirId = t.id;
-  const p = t.el.play();
+  const p = t.media.play();
   if (p && p.catch) p.catch(err => { console.warn(err); toast('Riproduzione bloccata: ' + err.message); });
   refreshStates();
 }
@@ -410,8 +722,8 @@ function fadeOut(t, secs){
 
 function stopTrack(t){
   clearTimeout(t._fadeTimer);
-  t.el.pause();
-  try { t.el.currentTime = 0; } catch(e){}
+  t.el.pause(); if (t.bp) t.bp.pause();
+  try { t.media.currentTime = 0; } catch(e){}
   t.fade.gain.cancelScheduledValues(ctx.currentTime);
   t.fade.gain.setValueAtTime(1, ctx.currentTime);
   if (isActive(t)) t.status = 'done';
@@ -421,8 +733,8 @@ function stopTrack(t){
 function togglePause(){
   const t = byId(state.onAirId);
   if (!t) return;
-  if (t.status === 'live' || t.status === 'fading') { t.el.pause(); t.status = 'paused'; }
-  else if (t.status === 'paused') { unlockAudio(); t.fade.gain.setValueAtTime(1, ctx.currentTime); t.el.play(); t.status = 'live'; }
+  if (t.status === 'live' || t.status === 'fading') { t.media.pause(); t.status = 'paused'; }
+  else if (t.status === 'paused') { unlockAudio(); t.fade.gain.setValueAtTime(1, ctx.currentTime); t.media.play(); t.status = 'live'; }
   refreshStates();
 }
 
@@ -524,7 +836,7 @@ const putBlob = (id, blob) => idb('blobs', 'readwrite', s => s.put(blob, id)).ca
 const delBlob = id => idb('blobs', 'readwrite', s => s.delete(id)).catch(()=>{});
 let saveTimer = null;
 function scheduleSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); }
-const meta = t => ({ id:t.id, name:t.name, eq:t.eq, vol:t.vol, loop:t.loop, peaks:t.peaks, duration:t.duration, hue:t.hue });
+const meta = t => ({ id:t.id, name:t.name, eq:t.eq, vol:t.vol, loop:t.loop, peaks:t.peaks, duration:t.duration, hue:t.hue, stems:t.stems, stemMix:t.stemMix });
 function save(){
   const show = {
     title: state.title, settings: state.settings, playheadId: state.playheadId,
@@ -644,18 +956,18 @@ function arc(cx, cy, r, a0, a1){
   const large = Math.abs(a1-a0) > 180 ? 1 : 0, sweep = a1 > a0 ? 1 : 0;
   return `M${x0} ${y0} A${r} ${r} 0 ${large} ${sweep} ${x1} ${y1}`;
 }
-function makeKnob({ label, min, max, value, def = 0, step = 0.5, unit = 'dB', color = 'var(--accent2)', onChange }){
+function makeKnob({ label, min, max, value, def = 0, origin = def, step = 0.5, unit = 'dB', signed = true, color = 'var(--accent2)', onChange }){
   const el = document.createElement('div'); el.className = 'knob';
   el.innerHTML = `<svg viewBox="0 0 46 46"><path class="trk" d="${arc(23,23,18,-135,135)}" stroke="#2a3246" stroke-width="4" fill="none" stroke-linecap="round"/><path class="val" stroke="${color}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="23" cy="23" r="12" fill="#0f131c" stroke="#2f3850"/><line class="ind" x1="23" y1="23" x2="23" y2="13" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><div class="kv"></div><div class="kl">${label}</div>`;
-  el.title = label + ' — trascina su/giù, rotella, doppio clic = 0';
+  el.title = label + ' — trascina su/giù, rotella, doppio clic = ' + def + (unit === '%' ? '%' : '');
   let v = value;
   const vp = el.querySelector('.val'), ind = el.querySelector('.ind'), kv = el.querySelector('.kv');
   const angOf = x => -135 + (x - min) / (max - min) * 270;
   function draw(){
-    const a = angOf(v), a0 = angOf(clamp(def, min, max));
+    const a = angOf(v), a0 = angOf(clamp(origin, min, max));
     vp.setAttribute('d', arc(23,23,18, Math.min(a0,a), Math.max(a0,a)));
     ind.setAttribute('transform', `rotate(${a} 23 23)`);
-    kv.textContent = (v > 0 ? '+' : '') + (Math.round(v*10)/10) + (unit ? '' : '');
+    kv.textContent = (signed && v > 0 ? '+' : '') + (Math.round(v*10)/10) + (unit === '%' ? '%' : '');
   }
   function set(nv, fire = true){ nv = clamp(Math.round(nv/step)*step, min, max); if (nv === v) return; v = nv; draw(); if (fire) onChange(v); }
   const svg = el.querySelector('svg');
@@ -696,6 +1008,42 @@ function playNow(t){
   refreshStates(); centerOn(t.id); scheduleSave();
 }
 
+function buildKnobPanel(t, compact){
+  const P = document.createElement('div'); P.className = 'kpanel';
+  P.innerHTML = `<div class="ktabs"></div><div class="krow eq"></div><div class="krow st" hidden></div>`;
+  const tabs = P.querySelector('.ktabs'), rEq = P.querySelector('.eq'), rSt = P.querySelector('.st');
+  const eqk = (label, key, color) => makeKnob({ label, min: -12, max: 12, value: t.eq[key], color, onChange: v => { t.eq[key] = v; applyEq(t); scheduleSave(); } });
+  rEq.append(eqk('Bassi', 'low', '#f97362'), eqk('Medi', 'mid', '#fbbf24'), eqk('Alti', 'high', '#38bdf8'),
+    makeKnob({ label: compact ? 'Vol' : 'Volume', min: -30, max: 6, value: t.vol, color: '#a78bfa', onChange: v => { t.vol = v; applyEq(t); scheduleSave(); } }));
+  const novox = document.createElement('button');
+  if (t.stems) {
+    const sk = (label, key, color) => { const k = makeKnob({ label, min: 0, max: 100, value: t.stemMix[key], def: 100, origin: 0, step: 5, unit: '%', signed: false, color,
+      onChange: v => { t.stemMix[key] = v; applyStems(t); novox.classList.toggle('on', t.stemMix.vocals === 0); scheduleSave(); } }); k.dataset.key = key; return k; };
+    rSt.append(sk('Voce', 'vocals', '#f0abfc'), sk(compact ? 'Batt.' : 'Batteria', 'drums', '#fb923c'), sk('Basso', 'bass', '#4ade80'), sk('Altro', 'other', '#93c5fd'));
+    const tab = (lbl, cls, show) => { const b = document.createElement('button'); b.className = 'ktab ' + cls; b.textContent = lbl;
+      b.onclick = e => { e.stopPropagation(); t._tab = show; sync(); }; return b; };
+    const sync = () => { const st = t._tab === 'st'; rEq.hidden = st; rSt.hidden = !st; tEq.classList.toggle('on', !st); tSt.classList.toggle('on', st); };
+    const tEq = tab('EQ', 'eq', 'eq'), tSt = tab('STEMS', 'st', 'st');
+    const sp = document.createElement('span'); sp.className = 'spacer';
+    novox.className = 'novox' + (t.stemMix.vocals === 0 ? ' on' : ''); novox.textContent = '🎤 Senza voce';
+    novox.title = 'Togli / rimetti la voce (base strumentale)';
+    novox.onclick = e => { e.stopPropagation();
+      if (t.stemMix.vocals === 0) t.stemMix.vocals = t._prevVox || 100; else { t._prevVox = t.stemMix.vocals; t.stemMix.vocals = 0; }
+      applyStems(t); novox.classList.toggle('on', t.stemMix.vocals === 0);
+      rSt.querySelector('[data-key=vocals]').setValue(t.stemMix.vocals); scheduleSave(); };
+    tabs.append(tEq, tSt, sp, novox);
+    sync();
+  } else {
+    const lbl = document.createElement('button'); lbl.className = 'ktab on'; lbl.textContent = 'EQ'; lbl.style.cursor = 'default';
+    const sp = document.createElement('span'); sp.className = 'spacer';
+    tabs.append(lbl, sp);
+  }
+  const chip = document.createElement('span'); chip.className = 'stchip'; chip.hidden = true; tabs.append(chip);
+  P.querySelector('.ktabs').dataset.id = t.id;
+  return P;
+}
+function renderTrackUI(t){ if (t.kind === 'bg') renderBg(); else render(); }
+
 function render(){
   const strip = $('#strip');
   strip.querySelectorAll('.card,.addcard').forEach(n => n.remove());
@@ -730,18 +1078,11 @@ function buildCard(t, i){
     <div class="title" title="Doppio clic per rinominare"></div>
     <div class="meta"><span class="el">0:00</span><span class="rem">${fmt(t.duration)}</span></div>
     <canvas class="wave"></canvas>
-    <div class="knobs"></div>
+    <div class="kslot"></div>
     <div class="card-actions"><button class="btn small playb"></button></div>`;
   c.querySelector('.title').textContent = t.name;
 
-  const knobs = c.querySelector('.knobs');
-  const mk = (label, key, color) => makeKnob({ label, min: -12, max: 12, value: t.eq[key], color, onChange: v => { t.eq[key] = v; applyEq(t); scheduleSave(); } });
-  knobs.append(
-    mk('Bassi', 'low', '#f97362'),
-    mk('Medi', 'mid', '#fbbf24'),
-    mk('Alti', 'high', '#38bdf8'),
-    makeKnob({ label: 'Volume', min: -30, max: 6, value: t.vol, def: 0, color: '#a78bfa', onChange: v => { t.vol = v; applyEq(t); scheduleSave(); } }),
-  );
+  c.querySelector('.kslot').replaceWith(buildKnobPanel(t));
 
   c.addEventListener('click', e => {
     if (e.target.closest('button') || e.target.closest('.title[contenteditable=true]')) return;
@@ -753,7 +1094,7 @@ function buildCard(t, i){
     playNow(t);
   });
   c.querySelector('.loopb').addEventListener('click', e => {
-    e.stopPropagation(); t.loop = !t.loop; t.el.loop = t.loop; e.currentTarget.classList.toggle('on', t.loop); updateCardMeta(t); scheduleSave();
+    e.stopPropagation(); setLoop(t, !t.loop); e.currentTarget.classList.toggle('on', t.loop); updateCardMeta(t); scheduleSave();
     toast(t.loop ? 'Loop attivo: «' + t.name + '» ripartirà da capo' : 'Loop disattivato');
   });
   c.querySelector('.delb').addEventListener('click', e => { e.stopPropagation(); removeTrack(t); });
@@ -841,12 +1182,9 @@ function buildPad(t, i){
     <div class="pknobs"></div>
     <div class="pfill"></div>`;
   const name = p.querySelector('.pname'); name.textContent = t.name;
-  const mk = (label, key, color) => makeKnob({ label, min: -12, max: 12, value: t.eq[key], color, onChange: v => { t.eq[key] = v; applyEq(t); scheduleSave(); } });
-  p.querySelector('.pknobs').append(
-    mk('Bassi', 'low', '#f97362'), mk('Medi', 'mid', '#fbbf24'), mk('Alti', 'high', '#38bdf8'),
-    makeKnob({ label: 'Vol', min: -30, max: 6, value: t.vol, color: '#a78bfa', onChange: v => { t.vol = v; applyEq(t); scheduleSave(); } }));
+  p.querySelector('.pknobs').replaceWith(buildKnobPanel(t, true));
   p.querySelector('.padgo').addEventListener('click', () => toggleBg(t));
-  p.querySelector('.loopb').addEventListener('click', e => { t.loop = !t.loop; t.el.loop = t.loop; e.currentTarget.classList.toggle('on', t.loop); refreshBg(); scheduleSave(); });
+  p.querySelector('.loopb').addEventListener('click', e => { setLoop(t, !t.loop); e.currentTarget.classList.toggle('on', t.loop); refreshBg(); scheduleSave(); });
   p.querySelector('.tocue').addEventListener('click', () => moveKind(t));
   p.querySelector('.delb').addEventListener('click', () => removeTrack(t));
   name.addEventListener('dblclick', () => { name.contentEditable = 'true'; name.focus(); document.getSelection().selectAllChildren(name); });
@@ -862,9 +1200,9 @@ function updatePad(t){
   const p = pads.get(t.id); if (!p) return;
   const act = isActive(t);
   p.querySelector('.ptime').textContent = act
-    ? (t.status === 'fading' ? 'sfuma… ' : '▶ ') + fmt(t.el.currentTime) + ' / ' + fmt(t.duration) + (t.loop ? ' · loop' : '')
+    ? (t.status === 'fading' ? 'sfuma… ' : '▶ ') + fmt(t.media.currentTime) + ' / ' + fmt(t.duration) + (t.loop ? ' · loop' : '')
     : fmt(t.duration) + (t.loop ? ' · loop' : '');
-  p.querySelector('.pfill').style.width = (act && t.duration ? t.el.currentTime / t.duration * 100 : 0) + '%';
+  p.querySelector('.pfill').style.width = (act && t.duration ? t.media.currentTime / t.duration * 100 : 0) + '%';
 }
 function refreshBg(){
   for (const t of state.bgs) {
@@ -888,22 +1226,23 @@ function removeTrack(t){
   state.tracks.splice(i, 1);
   }
   try { t.srcNode.disconnect(); t.fade.disconnect(); } catch(e){}
+  unloadStems(t);
   t.el.removeAttribute('src'); t.el.load(); URL.revokeObjectURL(t.url);
-  delBlob(t.id);
+  delBlob(t.id); delBlob(t.id + ':stems');
   render(); scheduleSave();
   toast('Rimossa: ' + t.name);
 }
 
 function drawCardWave(t){
   const c = cards.get(t.id); if (!c) return;
-  const prog = t.duration && isActive(t) ? t.el.currentTime / t.duration : (t.status === 'done' ? 1 : 0);
+  const prog = t.duration && isActive(t) ? t.media.currentTime / t.duration : (t.status === 'done' ? 1 : 0);
   drawWave(c.querySelector('.wave'), t.peaks, prog, t.hue, t.status === 'live');
 }
 function updateCardMeta(t){
   const c = cards.get(t.id); if (!c) return;
   const act = isActive(t);
-  c.querySelector('.el').textContent = act ? fmt(t.el.currentTime) + ' / ' + fmt(t.duration) : (t.loop ? 'loop · ' : '') + fmt(t.duration);
-  c.querySelector('.rem').textContent = act ? '-' + fmt(t.duration - t.el.currentTime) : '';
+  c.querySelector('.el').textContent = act ? fmt(t.media.currentTime) + ' / ' + fmt(t.duration) : (t.loop ? 'loop · ' : '') + fmt(t.duration);
+  c.querySelector('.rem').textContent = act ? '-' + fmt(t.duration - t.media.currentTime) : '';
 }
 function updateTotals(){
   const n = state.tracks.length;
@@ -938,6 +1277,8 @@ function refreshStates(){
   updateRope();
   updateTransport();
   refreshBg();
+  updateStemChips();
+  manageStemMemory();
 }
 
 function updateRope(){
@@ -966,7 +1307,7 @@ function updateTransport(){
     $('#oaLbl').textContent = 'IN ONDA'; $('#oaTitle').textContent = '—'; $('#oaRem').textContent = '0:00'; $('#oaEl').textContent = 'pronto';
     oa.classList.remove('ending'); drawWave($('#oaWave'), null, 0, 250, false); return;
   }
-  const cur = act ? t.el.currentTime : (t.status === 'done' ? t.duration : 0);
+  const cur = act ? t.media.currentTime : (t.status === 'done' ? t.duration : 0);
   const rem = Math.max(0, (t.duration || 0) - cur);
   $('#oaLbl').textContent = t.status === 'paused' ? 'IN PAUSA' : t.status === 'fading' ? 'IN SFUMATURA' : act ? 'IN ONDA · ' + String(idxOf(t.id)+1).padStart(2,'0') : 'TERMINATA';
   $('#oaTitle').textContent = t.name;
@@ -978,8 +1319,184 @@ function updateTransport(){
 $('#oaWave').addEventListener('click', e => {
   const t = byId(state.onAirId); if (!t || !isActive(t) || !t.duration) return;
   const r = e.currentTarget.getBoundingClientRect();
-  t.el.currentTime = clamp((e.clientX - r.left) / r.width, 0, 0.999) * t.duration;
+  t.media.currentTime = clamp((e.clientX - r.left) / r.width, 0, 0.999) * t.duration;
 });
+
+/* ---------------- Analisi stems (worker in background) ---------------- */
+const ORT_BASE = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';
+const MODEL_URL = 'https://huggingface.co/timcsy/demucs-web-onnx/resolve/main/htdemucs_embedded.onnx';
+const MODEL_KEY = 'model:htdemucs';
+const stemAnalysis = { queue: [], running: null, worker: null, ready: false, initP: null, ep: '', prog: {}, err: {}, sel: new Set(), t0: 0, job: null, engMsg: '', engP: 0 };
+
+function setEngine(msg, p){ stemAnalysis.engMsg = msg; stemAnalysis.engP = p; if ($('#stemModal').classList.contains('open')) { $('#engLbl').textContent = msg; $('#engBar').style.width = Math.round((p||0)*100) + '%'; } }
+
+async function downloadModel(){
+  setEngine('Scarico il modello…', 0);
+  const res = await fetch(MODEL_URL);
+  if (!res.ok) throw new Error('download del modello non riuscito (' + res.status + ')');
+  const total = +res.headers.get('Content-Length') || 0;
+  const rd = res.body.getReader(), chunks = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length;
+    setEngine('Scarico il modello… ' + (got/1048576).toFixed(0) + (total ? ' / ' + (total/1048576).toFixed(0) : '') + ' MB', total ? got/total : 0); }
+  const all = new Uint8Array(got); let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
+  return all.buffer;
+}
+
+function ensureEngine(){
+  if (stemAnalysis.ready) return Promise.resolve();
+  if (stemAnalysis.initP) return stemAnalysis.initP;
+  stemAnalysis.initP = (async () => {
+    let model = await idb('kv', 'readonly', s => s.get(MODEL_KEY)).catch(() => null);
+    if (!model) { model = await downloadModel(); setEngine('Salvo il modello per le prossime volte…', 1); await idb('kv', 'readwrite', s => s.put(model, MODEL_KEY)); }
+    setEngine('Avvio il motore di analisi…', 1);
+    const w = new Worker(URL.createObjectURL(new Blob([$('#stemWorkerSrc').textContent], { type: 'text/javascript' })));
+    stemAnalysis.worker = w;
+    await new Promise((res, rej) => {
+      w.onmessage = e => { const m = e.data;
+        if (m.type === 'ready') { stemAnalysis.ep = m.ep; res(); }
+        else if (m.type === 'error') rej(new Error(m.message)); };
+      w.onerror = e => rej(new Error(e.message || 'errore del worker'));
+      w.postMessage({ type: 'init', ortBase: ORT_BASE, model }, [model]);
+    });
+    w.onmessage = onWorkerMsg;
+    stemAnalysis.ready = true;
+    setEngine('Motore pronto · ' + (stemAnalysis.ep === 'webgpu' ? 'scheda video (WebGPU) ⚡' : 'processore (CPU) — più lento'), 1);
+  })();
+  stemAnalysis.initP.catch(() => { stemAnalysis.initP = null; if (stemAnalysis.worker) stemAnalysis.worker.terminate(); stemAnalysis.worker = null; });
+  return stemAnalysis.initP;
+}
+function onWorkerMsg(e){
+  const m = e.data, job = stemAnalysis.job;
+  if (!job || m.id !== job.id) return;
+  if (m.type === 'progress') { stemAnalysis.prog[m.id] = m.p; stemUiTick(); }
+  else if (m.type === 'done') job.res(m);
+  else if (m.type === 'error') job.rej(new Error(m.message));
+}
+
+function queueAnalysis(ids){
+  for (const id of ids) {
+    const t = byId(id);
+    if (!t || t.stems || stemAnalysis.queue.includes(id) || stemAnalysis.running === id) continue;
+    stemAnalysis.queue.push(id); stemAnalysis.prog[id] = 0; delete stemAnalysis.err[id];
+  }
+  stemUiTick(); pumpAnalysis();
+}
+async function pumpAnalysis(){
+  if (stemAnalysis.running) return;
+  const id = stemAnalysis.queue.shift();
+  if (!id) { stemUiTick(); return; }
+  const t = byId(id); if (!t) return pumpAnalysis();
+  stemAnalysis.running = id; stemAnalysis.prog[id] = 0; stemAnalysis.t0 = performance.now(); stemUiTick();
+  try {
+    await ensureEngine();
+    const dec = await new OfflineAudioContext(2, 1, 44100).decodeAudioData(await t.blob.arrayBuffer());
+    const L = new Float32Array(dec.getChannelData(0)), R = dec.numberOfChannels > 1 ? new Float32Array(dec.getChannelData(1)) : new Float32Array(L);
+    stemAnalysis.t0 = performance.now();
+    const m = await new Promise((res, rej) => { stemAnalysis.job = { id, res, rej }; stemAnalysis.worker.postMessage({ type: 'separate', id, left: L, right: R }, [L.buffer, R.buffer]); });
+    await idb('blobs', 'readwrite', s => s.put({ sr: 44100, length: m.length, vocals: m.vocals, drums: m.drums, bass: m.bass }, id + ':stems'));
+    if (byId(id)) {
+      t.stems = { sr: 44100, length: m.length, at: Date.now() };
+      t._tab = 'st';
+      scheduleSave(); renderTrackUI(t);
+      toast('Stems pronti: «' + t.name + '»');
+    } else delBlob(id + ':stems');
+  } catch (err) {
+    console.warn(err);
+    if (!stemAnalysis.cancelled) { stemAnalysis.err[id] = err.message; toast('Analisi non riuscita: ' + err.message); setEngine('Errore: ' + err.message, 0); }
+    if (!stemAnalysis.ready) { stemAnalysis.queue.forEach(q => { delete stemAnalysis.prog[q]; }); stemAnalysis.queue = []; }
+  }
+  stemAnalysis.cancelled = false;
+  stemAnalysis.job = null; stemAnalysis.running = null; delete stemAnalysis.prog[id];
+  stemUiTick(); pumpAnalysis();
+}
+function cancelAnalysis(){
+  stemAnalysis.queue.forEach(q => delete stemAnalysis.prog[q]); stemAnalysis.queue = [];
+  if (stemAnalysis.running) {
+    stemAnalysis.cancelled = true;
+    if (stemAnalysis.worker) stemAnalysis.worker.terminate();
+    stemAnalysis.worker = null; stemAnalysis.ready = false; stemAnalysis.initP = null;
+    if (stemAnalysis.job) stemAnalysis.job.rej(new Error('interrotta'));
+    setEngine('Analisi interrotta', 0);
+  }
+  stemUiTick();
+}
+async function removeStems(t){
+  unloadStems(t); t.stems = null; t.stemMix = { vocals: 100, drums: 100, bass: 100, other: 100 }; applyStems(t);
+  await delBlob(t.id + ':stems'); scheduleSave(); renderTrackUI(t); renderStemList();
+}
+
+function statusHtml(t){
+  const id = t.id, p = stemAnalysis.prog[id];
+  if (stemAnalysis.running === id) {
+    let eta = '';
+    if (p > 0.02) { const el = (performance.now() - stemAnalysis.t0)/1000; eta = ' · ~' + fmt(el/p - el); }
+    return `<span class="run">${p > 0 ? Math.round(p*100) + '%' + eta : 'preparazione…'}</span><span class="mini"><i style="width:${Math.round((p||0)*100)}%"></i></span>`;
+  }
+  if (stemAnalysis.queue.includes(id)) return '<span class="run">in coda</span>';
+  if (t.stems) return `<span class="ok">✓ Analizzato</span><button class="linkbtn" data-rm="${id}">rimuovi</button>`;
+  if (stemAnalysis.err[id]) return `<span class="err" title="${stemAnalysis.err[id].replace(/"/g,'')}">errore</span>`;
+  return '<span style="color:var(--dim)">non analizzato</span>';
+}
+function renderStemList(){
+  const box = $('#slist'); box.innerHTML = '';
+  const rows = state.tracks.map((t, i) => [t, 'scaletta ' + (i+1)]).concat(state.bgs.map(t => [t, 'sottofondo']));
+  if (!rows.length) box.innerHTML = '<p style="color:var(--muted);padding:10px">Aggiungi prima qualche traccia.</p>';
+  for (const [t, kind] of rows) {
+    const busy = t.stems || stemAnalysis.queue.includes(t.id) || stemAnalysis.running === t.id;
+    const r = document.createElement('label'); r.className = 'srow';
+    r.innerHTML = `<input type="checkbox" ${busy ? 'disabled' : ''} ${!busy && stemAnalysis.sel.has(t.id) ? 'checked' : ''}><div class="sn"></div><span class="sd">${fmt(t.duration)}</span><span class="ss" data-st="${t.id}">${statusHtml(t)}</span>`;
+    r.querySelector('.sn').textContent = t.name;
+    const k = document.createElement('span'); k.className = 'sk'; k.textContent = kind; r.querySelector('.sn').append(k);
+    r.querySelector('input').onchange = e => { if (e.target.checked) stemAnalysis.sel.add(t.id); else stemAnalysis.sel.delete(t.id); updateStemGo(); };
+    box.appendChild(r);
+  }
+  updateStemGo();
+}
+function updateStemGo(){
+  const n = [...stemAnalysis.sel].filter(id => { const t = byId(id); return t && !t.stems && !stemAnalysis.queue.includes(id) && stemAnalysis.running !== id; }).length;
+  $('#stemGo').textContent = n ? 'Analizza ' + (n === 1 ? '1 brano' : n + ' brani') : 'Analizza selezionati';
+  $('#stemGo').disabled = !n;
+  $('#stemCancel').hidden = !(stemAnalysis.running || stemAnalysis.queue.length);
+}
+function updateStemChips(){
+  document.querySelectorAll('.ktabs').forEach(tb => {
+    const id = tb.dataset.id, chip = tb.querySelector('.stchip'); if (!chip) return;
+    const p = stemAnalysis.prog[id];
+    if (stemAnalysis.running === id) { chip.hidden = false; chip.textContent = '⏳ Analisi ' + Math.round((p||0)*100) + '%'; }
+    else if (stemAnalysis.queue.includes(id)) { chip.hidden = false; chip.textContent = '⏳ in coda'; }
+    else chip.hidden = true;
+  });
+}
+let stemUiRaf = 0;
+function stemUiTick(){
+  if (stemUiRaf) return;
+  stemUiRaf = requestAnimationFrame(() => {
+    stemUiRaf = 0;
+    const busy = stemAnalysis.running || stemAnalysis.queue.length;
+    const rp = stemAnalysis.prog[stemAnalysis.running];
+    $('#stemsBtn .prog').textContent = busy ? (stemAnalysis.running ? Math.round((rp||0)*100) + '%' : '…') + (stemAnalysis.queue.length ? ' +' + stemAnalysis.queue.length : '') : '';
+    updateStemChips();
+    if ($('#stemModal').classList.contains('open')) {
+      allTracks().forEach(t => { const el = document.querySelector(`[data-st="${t.id}"]`); if (el) { const h = statusHtml(t); if (el._h !== h) { el._h = h; el.innerHTML = h; } } });
+      updateStemGo();
+    }
+  });
+}
+function openStems(){
+  $('#stemModal').classList.add('open');
+  renderStemList();
+  if (stemAnalysis.engMsg) setEngine(stemAnalysis.engMsg, stemAnalysis.engP);
+  else idb('kv', 'readonly', s => s.getKey ? s.getKey(MODEL_KEY) : s.get(MODEL_KEY)).then(k => setEngine(k ? 'Modello già scaricato ✓' : 'Modello non ancora scaricato (~170 MB, solo la prima volta)', k ? 1 : 0)).catch(()=>{});
+}
+$('#stemsBtn').onclick = openStems;
+$('#stemClose').onclick = () => $('#stemModal').classList.remove('open');
+$('#stemModal').addEventListener('click', e => { if (e.target.id === 'stemModal') $('#stemModal').classList.remove('open'); });
+$('#selAll').onclick = () => { allTracks().forEach(t => { if (!t.stems) stemAnalysis.sel.add(t.id); }); renderStemList(); };
+$('#selNone').onclick = () => { stemAnalysis.sel.clear(); renderStemList(); };
+$('#stemGo').onclick = () => { const ids = [...stemAnalysis.sel]; stemAnalysis.sel.clear(); queueAnalysis(ids); renderStemList(); };
+$('#stemCancel').onclick = () => { cancelAnalysis(); renderStemList(); };
+$('#slist').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; e.preventDefault(); const t = byId(b.dataset.rm); if (t && confirm('Rimuovere gli stems di «' + t.name + '»?')) removeStems(t); });
+window.addEventListener('beforeunload', e => { if (stemAnalysis.running) { e.preventDefault(); e.returnValue = ''; } });
 
 /* ---------------- Animation loop ---------------- */
 const meterBuf = new Float32Array(analyser.fftSize);
@@ -1010,7 +1527,8 @@ $('#menuReset').addEventListener('click', () => {
 $('#menuClear').addEventListener('click', () => {
   if (!allTracks().length || !confirm('Svuotare tutta la scaletta e i sottofondi?')) return;
   stopAll();
-  allTracks().forEach(t => { try { t.srcNode.disconnect(); } catch(e){} URL.revokeObjectURL(t.url); delBlob(t.id); });
+  allTracks().forEach(t => { unloadStems(t); try { t.srcNode.disconnect(); } catch(e){} URL.revokeObjectURL(t.url); delBlob(t.id); delBlob(t.id + ':stems'); });
+  stemAnalysis.queue = [];
   state.tracks = []; state.bgs = []; state.playheadId = null; state.onAirId = null;
   render(); scheduleSave();
 });
@@ -1023,6 +1541,7 @@ document.addEventListener('keydown', e => {
   const tag = (e.target.tagName || '').toLowerCase();
   if (tag === 'input' || tag === 'select' || tag === 'textarea' || e.target.isContentEditable) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if ($('#stemModal').classList.contains('open')) { if (e.key === 'Escape') $('#stemModal').classList.remove('open'); return; }
   if (e.shiftKey && /^(Digit|Numpad)\d$/.test(e.code)) {
     e.preventDefault();
     const d = +e.code.slice(-1), t = state.bgs[d === 0 ? 9 : d - 1];
